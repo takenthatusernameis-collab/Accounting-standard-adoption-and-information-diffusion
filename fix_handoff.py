@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Fix HANDOFF.md to keep only 10 session blocks
 
+# Read current HANDOFF.md
 with open('research/HANDOFF.md', 'r') as f:
     handoff_content = f.read()
 
@@ -18,29 +18,17 @@ for line in lines:
 if current_block:
     session_blocks.append('\n'.join(current_block))
 
-# Keep only last 10 (drop oldest)
+print(f"Found {len(session_blocks)} session blocks")
+
+# Keep last 10 (drop the oldest)
 session_blocks = session_blocks[-10:]
 
-# Write back
+print(f"Keeping {len(session_blocks)} session blocks: sessions {[b.split()[1] for b in session_blocks]}")
+
+# Rebuild handoff
 new_handoff = '\n\n'.join(session_blocks) + '\n'
 
 with open('research/HANDOFF.md', 'w') as f:
     f.write(new_handoff)
 
-print(f"HANDOFF.md fixed: {len(session_blocks)} session blocks kept")
-for i, block in enumerate(session_blocks):
-    first_line = block.split('\n')[0]
-    print(f"  {i+1}. {first_line[:80]}...")
-
-# Also update notes_count in campaign_state.json if needed
-import json
-with open('research/campaign_state.json', 'r') as f:
-    campaign_state = json.load(f)
-
-if campaign_state['notes_count'] != 10:
-    campaign_state['notes_count'] = 10
-    with open('research/campaign_state.json', 'w') as f:
-        json.dump(campaign_state, f, separators=(', ', ': '))
-    print("campaign_state.json notes_count updated to 10")
-else:
-    print("campaign_state.json notes_count already 10")
+print("HANDOFF.md fixed")
