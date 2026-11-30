@@ -12,5 +12,3 @@ IMPORTANT conventions:
 - experiments_run is a monotonic counter equal to the last ledger run_id (session N -> N-404): re-derive it from experiment_ledger.csv rather than copying the prior value. The last ledger row is E-1325; note the persistent duplicate anomaly E-3243 (typo of E-1037 from Session 3243) remains in the append-only ledger and is left unmodified.
 - Re-verify artifact sha256 digests directly (panel_v1.2.csv, panel_v1.1.csv, source_ledger.csv) and report them in the session note.
 - Do not compute outcome-period returns, do not open PH-1, do not use paid sources.
-" filePath">
-/home/runner/work/Accounting-standard-adoption-and-information-diffusion/Accounting-standard-adoption-and-information-diffusion/research/INITIAL_TASK_MESSAGE_3740.md
