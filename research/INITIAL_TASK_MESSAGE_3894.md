@@ -1,0 +1,45 @@
+# Initial Task Message for Session 3894
+
+## Campaign Status: CLOSED / PARKED / INCONCLUSIVE
+
+The campaign is formally closed per E-1068 (D-151 / Formal-close section in research/decision_log.md). No further work is required or expected.
+
+## Verified State (Session 3893 pass)
+
+- **HEAD**: `69c0cd485e6f97f55c5e3182f7b90105c2a0f0e1` (origin/main == HEAD == local; working tree clean). HEAD advanced from `963f218245f96086854d0fd774298ecc95b3d5af` (recorded in the 3892 handoff) via commit `69c0cd48` `Session 3892: verification pass; update handoff and campaign_state; write INITIAL_TASK_MESSAGE_3893`, which touched only the handoff-set files `research/HANDOFF.md`, `research/campaign_state.json`, `research/INITIAL_TASK_MESSAGE_3893.md`.
+- **Panel v1.2**: 141 rows, 21 cols, 12 distinct non-empty `timing_cohort`, 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A` (129 empty), all 141 `filing_route` PENDING A2 verification of a filing route that publishes an acceptance TIMESTAMP, all 141 `price_venue_set` PENDING A1 (price vendors and their licensing are not yet authorised); sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`
+- **Panel v1.1**: 431 rows, 19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A` (423 empty); sha256 `40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df`
+- **Source ledger**: 100 data rows; sha256 `314afc2ab4936fe5b455784d7da317de772d185c2eafad95d1de85bd255edf57`
+- **Experiment ledger**: 1297 E-records + 33 blank separator records (csv-parsed; embedded newlines make a physical-line count wrong); last E-row `E-1325`; `experiments_run` 1325 == last E-row
+- **Decision log**: 2665 physical lines; D-151 at line 2646, Formal close (Session 3275) at line 2663
+- **Results**: `research/results.md` reports no results (no test has been run)
+- **Rolling-10 invariant**: maintained (exactly 10 blocks [3893..3884] after this pass)
+
+## Frozen Gates
+
+- **Cohort gate**: MET (12 ≥ 12)
+- **Admitted treatment firms**: FAIL (0 < 200)
+- **Free delisted/terminal-return price coverage**: FAIL (not established, D-042/E-047)
+
+## Primary Estimand
+
+**Inconclusive by construction** — PH-1 remains closed. Do not compute outcome-period returns or inspect outcome data.
+
+## Your Task
+
+1. Verify committed state (git fetch, git status, parse campaign_state.json, re-derive panel/ledger counts with the csv module, confirm panel rebuild, confirm last_verified_head == HEAD)
+2. Confirm the campaign remains closed/parked/inconclusive
+3. Do NOT append to experiment_ledger.csv (campaign closed; experiments_run stays 1325)
+4. Prepend your session note to research/HANDOFF.md (maintain rolling-10: exactly 10 note blocks)
+5. Update §9 with the initial task message for Session 3895
+6. Write research/INITIAL_TASK_MESSAGE_3895.md
+7. Update research/campaign_state.json (current_session 3893->3894, next_session 3894->3895, last_verified_head, updated_at)
+8. Commit and push
+
+## Constraints
+
+- Use only free public sources (D-032)
+- Do not purchase data, provision credentials, run GitHub Actions, or modify .github/workflows/main.yml
+- FCA root navigation (D-098) remains closed — do not re-probe unless the environment changes
+- Before committing, run `git fetch origin main` to avoid rebase conflicts (D-035)
+- Ledger appends: use raw text append, never csv.writer (embedded newlines in experiment_ledger.csv)
