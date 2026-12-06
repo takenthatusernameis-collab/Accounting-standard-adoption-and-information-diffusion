@@ -35,7 +35,7 @@
 
 
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4159)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4161)
 
 1. **Verify committed state first.** `git fetch origin main` and confirm state vs origin. Check `git status`.
    Parse `research/campaign_state.json` with `json.load`. Re-derive panel counts by parsing `research/panel_v1.1.csv` and `research/panel_v1.2.csv` directly with the `csv` module and confirm `panel_v1.2.csv` regenerates from `scripts/build_panel.py` (`python scripts/build_panel.py`; `git diff` clean after rebuild -- expect 141 rows, byte-identical, sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`).
