@@ -15,7 +15,7 @@ This campaign has been formally closed (E-1068, D-151). No further verification 
    - Re-derive panel counts by parsing `research/panel_v1.1.csv` and `research/panel_v1.2.csv` directly with the `csv` module.
    - Confirm `panel_v1.2.csv` regenerates from `scripts/build_panel.py` (`python scripts/build_panel.py`; `git diff` clean after rebuild — expect 141 rows, byte-identical, sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`).
    - Parse source/experiment ledgers and count their rows live. Do not quote the handoff's own ledger counts as verified state — re-derive them.
-   - Confirm `campaign_state.json` `last_verified_head` matches the commit you verify (`a504e08057cc98444f73cde2fa5dfadd8a95d10f`); correct it if stale (the actual HEAD when you run will be this session's commit).
+   - Confirm `campaign_state.json` `last_verified_head` matches the commit you verify (`2e10ab614af72f617be365cec00d2dd76b7d10c5`); correct it if stale (the actual HEAD when you run will be this session's commit).
 
 2. **Experiment-ledger anomaly (do not mis-fix).**
    - `research/experiment_ledger.csv` contains a pre-existing out-of-sequence row `E-3243` mid-file (a historical typo of a session number).
@@ -64,15 +64,15 @@ This campaign has been formally closed (E-1068, D-151). No further verification 
 
 ---
 
-## Current Verified State (Session 4146)
+## Current Verified State (Session 4144)
 
-- **HEAD (verified)**: `a504e08057cc98444f73cde2fa5dfadd8a95d10f`
+- **HEAD (verified)**: `2e10ab614af72f617be365cec00d2dd76b7d10c5`
 - **Campaign**: ACCTCLOCK
 - **Status**: `campaign_closed_parked_inconclusive`
 - **Experiments run**: 1325 (last sequential E-row: E-1325)
 - **Panel v1.2**: 141 rows, 21 cols, 12 distinct timing_cohorts (cohort gate MET), 0 registered, 12 non-empty T_A, 129 empty T_A, all 141 filing_route PENDING A2, all 141 price_venue_set PENDING A1
 - **Panel v1.1**: 431 rows, 19 cols, 8 registered, 423 empty T_A
-- **Experiment ledger**: last sequential E-1325, anomaly E-3243 present (1 occurrence)
+- **Experiment ledger**: 1330 data rows, last sequential E-1325, anomaly E-3243 present
 - **Source ledger**: 100 data rows, max source_id S-105
 - **Gates**: Cohort MET; Admitted treatment-firm FAIL (0/200); Free delisted/terminal-return price coverage FAIL
 
@@ -93,8 +93,8 @@ This campaign has been formally closed (E-1068, D-151). No further verification 
 ## Files to Write/Update
 
 - `research/HANDOFF.md` (prepend session note, keep 10 blocks, update §9)
-- `research/INITIAL_TASK_MESSAGE_4148.md` (this file's successor)
-- `research/campaign_state.json` (update `last_verified_head`, `current_session`→4147, `next_session`→4148, `updated_at`)
+- `research/INITIAL_TASK_MESSAGE_4147.md` (this file's successor)
+- `research/campaign_state.json` (update `last_verified_head`, `current_session`→4147, `next_session`→4147, `updated_at`)
 
 ---
 
@@ -103,11 +103,11 @@ This campaign has been formally closed (E-1068, D-151). No further verification 
 ```
 chore(kilo): handoff update Session 4147
 
-- Verified committed state at HEAD a504e08057cc98444f73cde2fa5dfadd8a95d10f
+- Verified committed state at HEAD 2e10ab614af72f617be365cec00d2dd76b7d10c5
 - Campaign remains CLOSED/PARKED/INCONCLUSIVE (E-1068)
 - Gates unchanged: cohort MET, admitted treatment-firm 0/200 FAIL, price coverage FAIL
 - Rolling-10 HANDOFF.md invariant maintained
-- campaign_state.json updated (last_verified_head, current_session=4147, next_session=4148)
+- campaign_state.json updated (last_verified_head, current_session=4147, next_session=4147)
 ```
 
 ---
