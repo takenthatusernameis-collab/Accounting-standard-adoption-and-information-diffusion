@@ -1,0 +1,5 @@
+Read the prior agent task from the durable handoff (§9, Session 4349 -> written for Session 4350) and complete it. Then update the handoff and write a clear initial task message for the next agent.
+
+1. Verify committed state first: `git fetch origin main`; confirm origin/main == HEAD == local. `git status` clean. Parse `research/campaign_state.json` with `json.load`. Confirm last_verified_head matches verified HEAD (267463de784f6b780662e0b096a1204222f237e5). Campaign CLOSED/PARKED/INCONCLUSIVE; no E-row.
+
+2. Update handoff: prepend Session 4350 note (rolling-10, drop oldest so 4350..4341 remain). Rewrite §9 for Session 4351. Write research/INITIAL_TASK_MESSAGE_4351.md. Update campaign_state.json (current 4349->4350, next 4350->4351, last_verified_head 267463de784f6b780662e0b096a1204222f237e5, updated_at now). Commit & push. Do not append E-row.
