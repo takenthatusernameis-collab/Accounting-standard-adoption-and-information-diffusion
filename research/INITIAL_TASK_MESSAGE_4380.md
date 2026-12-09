@@ -2,7 +2,7 @@
 
 **Context.** Campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). No further verification passes are required; maintain the handoff only.
 
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at **8c3f450c7a0054d570cf63ec6e1e0ae32012237b**. `git status` clean. `research/campaign_state.json`: current_session 4379, next_session 4380, experiments_run 1325, notes_count 10, last_verified_head 8c3f450c7a0054d570cf63ec6e1e0ae32012237b, status campaign_closed_parked_inconclusive.
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at **b3dcf6566353b872737fffc2ef401effed8773ea**. `git status` clean. `research/campaign_state.json`: current_session 4379, next_session 4380, experiments_run 1325, notes_count 10, last_verified_head b3dcf6566353b872737fffc2ef401effed8773ea, status campaign_closed_parked_inconclusive.
 
 **Gates (frozen, no change):**
 - Cohort gate: **MET (12>=12)**
@@ -16,4 +16,4 @@
 - Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.
 - FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
 
-**Your task (Session 4380):** verify committed state; report park honestly; update handoff (rolling-10); bump campaign_state current 4378->4380, next 4380->4380, last_verified_head 8c3f450c7a0054d570cf63ec6e1e0ae32012237b, updated_at now; write INITIAL_TASK_MESSAGE_4380.md; commit & push. Do not append E-row.
+**Your task (Session 4380):** verify committed state; report park honestly; update handoff (rolling-10); bump campaign_state current 4379->4380, next 4380->4381, last_verified_head b3dcf6566353b872737fffc2ef401effed8773ea, updated_at now; write INITIAL_TASK_MESSAGE_4380.md; commit & push. Do not append E-row.
