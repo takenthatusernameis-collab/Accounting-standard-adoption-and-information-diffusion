@@ -31,7 +31,7 @@ Expected: 141 rows, byte-identical, sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d
 
 **Source ledger:** `research/source_ledger.csv` — 100 data rows, max source_id **S-99**.
 
-**Experiment ledger:** `research/experiment_ledger.csv` — 1298 non-blank data rows (via `csv.reader`, not `DictReader` — embedded newlines in quoted fields). Last sequential row in file order: **E-1325**. Pre-existing out-of-sequence anomaly **E-3243** at index 1021 — do NOT change `experiments_run` to 3243 and do NOT delete the historical row (append-only ledger). `experiments_run` 1325 == last E-row holds.
+**Experiment ledger:** `research/experiment_ledger.csv` — 1297 non-blank data rows (via `csv.reader`, not `DictReader` — embedded newlines in quoted fields). Last sequential row in file order: **E-1325**. Pre-existing out-of-sequence anomaly **E-3243** at index 1021 — do NOT change `experiments_run` to 3243 and do NOT delete the historical row (append-only ledger). `experiments_run` 1325 == last E-row holds.
 
 **Gates (frozen, no change):**
 - Cohort gate: **MET (12>=12)**
