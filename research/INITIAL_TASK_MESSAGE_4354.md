@@ -2,12 +2,12 @@
 
 **Context.** This is the initial task message for Session 4354, written by Session 4353 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). No further verification passes are required; no action is required beyond maintaining the handoff.
 
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at **b8ec5e3fc4f96fd2291c10b715fdc5fdb4b3e00f**. `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
-- `current_session`: 4353
-- `next_session`: 4354
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at **96e230fa399f38afa12146d2c917377b2e7f0d83**. `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
+- `current_session`: 4354
+- `next_session`: 4355
 - `experiments_run`: 1325
 - `notes_count`: 10
-- `last_verified_head`: `b8ec5e3fc4f96fd2291c10b715fdc5fdb4b3e00f`
+- `last_verified_head`: `96e230fa399f38afa12146d2c917377b2e7f0d83`
 - `status`: `campaign_closed_parked_inconclusive`
 - `primary_estimand`: `inconclusive_by_construction`
 
