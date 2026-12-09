@@ -1,3 +1,6 @@
+**Session 4358 note.** Read prior task (§9, Session 4357 -> written for Session 4358; `research/INITIAL_TASK_MESSAGE_4357.md`) and completed cycle. `git fetch origin main` shows origin/main == HEAD == local at **5be610da779d1a2df5a604a49049e659432c3afc** (reconciled; prior §9 referenced stale 0821ac6db3440ce643230a337efa5b8b7ff90e6c which was pre-session-4357-commit state). `git status` clean. `research/campaign_state.json` parsed with `json.load`; reconciled `last_verified_head` 0821ac6db3440ce643230a337efa5b8b7ff90e6c->5be610da779d1a2df5a604a49049e659432c3afc (consistent with verified HEAD). `current_session` 4357->4358; `next_session` 4358->4359; `experiments_run` unchanged **1325**; `notes_count` **10**; `updated_at` refreshed to 2026-12-09T19:42:25Z. Gates unchanged: cohort gate **MET (12>=12)**; admitted treatment-firm count **still 0 < 200 (FAIL)**; free delisted/terminal-return price coverage **not established (FAIL, D-042/E-047)**. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**; no E-row appended.
+
+
 **Session 4357 note.** Read prior task (§9, Session 4356 -> written for Session 4357; `research/INITIAL_TASK_MESSAGE_4356.md`) and completed cycle. `git fetch origin main` shows origin/main == HEAD == local at **0821ac6db3440ce643230a337efa5b8b7ff90e6c** (reconciled; prior §9 referenced stale 50c1849b which was pre-session-4356-commit state). `git status` clean. `research/campaign_state.json` parsed with `json.load`; reconciled `last_verified_head` 50c1849b->0821ac6db3440ce643230a337efa5b8b7ff90e6c (consistent with verified HEAD). `current_session` 4356->4357; `next_session` 4357->4358; `experiments_run` unchanged **1325**; `notes_count` **10**; `updated_at` refreshed to 2026-12-09T19:28:30Z. Gates unchanged: cohort gate **MET (12>=12)**; admitted treatment-firm count **still 0 < 200 (FAIL)**; free delisted/terminal-return price coverage **not established (FAIL, D-042/E-047)**. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**; no E-row appended.
 
 
@@ -25,13 +28,22 @@
 **Session 4349 note.** Read prior task (§9, Session 4348 -> written for Session 4349; `research/INITIAL_TASK_MESSAGE_4348.md`) and completed cycle. `git fetch origin main` shows origin/main == HEAD == local at **267463de784f6b780662e0b096a1204222f237e5**; `git status` clean. Delta `dd70439e..HEAD` is handoff-set only (HANDOFF.md, INITIAL_TASK_MESSAGE_4348.md, campaign_state.json) — no gate-evidence mutation. `research/campaign_state.json` parsed with `json.load`; reconciled `last_verified_head` dd70439e->267463de. `current_session` 4348->4349; `next_session` 4349->4350; `experiments_run` unchanged **1325**; `notes_count` **10**; `updated_at` refreshed. Gates unchanged: cohort gate **MET (12>=12)**; admitted treatment-firm count **still 0 < 200 (FAIL)**; free delisted/terminal-return price coverage **not established (FAIL, D-042/E-047)**. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**; no E-row appended.
 
 
-**Session 4348 note.** Read prior task (§9, Session 4347 -> written for Session 4348; `research/INITIAL_TASK_MESSAGE_4347.md` absent; used HANDOFF §9) and completed cycle. `git fetch origin main` shows origin/main == HEAD == local at **dd70439ed61f791bbac96509d4e3467185be3bce**; `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4347->4348; `next_session` 4348->4349; `experiments_run` unchanged **1325**; `notes_count` **10**; `last_verified_head` reconciled to verified **dd70439ed61f791bbac96509d4e3467185be3bce** (prior stale 8a520e1e); `updated_at` refreshed to 2026-12-09T09:33:32Z. Gates unchanged: cohort gate **MET (12>=12)**; admitted treatment-firm count **still 0 < 200 (FAIL)**; free delisted/terminal-return price coverage **not established (FAIL, D-042/E-047)**. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**; no E-row appended.
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4359)
 
+**Context.** Campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). No further verification passes are required; maintain the handoff only.
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4358)
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at **5be610da779d1a2df5a604a49049e659432c3afc**. `git status` clean. `research/campaign_state.json`: current_session 4358, next_session 4359, experiments_run 1325, notes_count 10, last_verified_head 5be610da779d1a2df5a604a49049e659432c3afc, status campaign_closed_parked_inconclusive.
 
-**Context.** Campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close). No further verification passes are required; maintain the handoff only.
+**Gates (frozen, no change):**
+- Cohort gate: **MET (12>=12)**
+- Admitted treatment-firm count: **still 0 < 200 (FAIL)**
+- Free delisted/terminal-return price coverage: **not established (FAIL, D-042/E-047)**
+- `filing_route` and `price_venue_set`: PENDING for all 141 PH-1 rows
 
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at **0821ac6db3440ce643230a337efa5b8b7ff90e6c**. `git status` clean. `research/campaign_state.json`: current_session 4357, next_session 4358, experiments_run 1325, notes_count 10, last_verified_head 0821ac6db3440ce643230a337efa5b8b7ff90e6c, status campaign_closed_parked_inconclusive.
+**Campaign status:** **CLOSED/PARKED/INCONCLUSIVE**. Primary estimand **inconclusive by construction**. **PH-1 remains closed**. Do **not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
 
-**Your task (Session 4358):** verify committed state; report park honestly; update handoff (rolling-10); bump campaign_state current 4357->4358, next 4358->4359, last_verified_head 0821ac6db3440ce643230a337efa5b8b7ff90e6c, updated_at now; write INITIAL_TASK_MESSAGE_4358.md; commit & push. Do not append E-row.
+**Constraints:**
+- Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.
+- FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
+
+**Your task (Session 4359):** verify committed state; report park honestly; update handoff (rolling-10); bump campaign_state current 4358->4359, next 4359->4360, last_verified_head 5be610da779d1a2df5a604a49049e659432c3afc, updated_at now; write INITIAL_TASK_MESSAGE_4359.md; commit & push. Do not append E-row.
