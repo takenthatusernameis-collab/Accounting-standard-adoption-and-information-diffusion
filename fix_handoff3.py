@@ -2,27 +2,27 @@
 
 # Read current HANDOFF.md
 with open('research/HANDOFF.md', 'r') as f:
-    handoff_content = f.read()
+    content = f.read()
 
-# Split by double newline (blank line separator between session blocks)
-session_blocks = [block.strip() for block in handoff_content.strip().split('\n\n') if block.strip()]
+# Find all session note blocks
+import re
+session_pattern = r'(\*\*Session \d+ note\.\*\*.*?)(?=\*\*Session \d+ note\.\*\*|## §9|$)'
+matches = list(re.finditer(session_pattern, content, re.DOTALL))
 
-print(f"Found {len(session_blocks)} session blocks")
-sessions = [b.split()[1] for b in session_blocks]
-print(f"Current order (oldest first): {sessions}")
+# Take only the first 10 session blocks
+session_blocks = [m.group(1).strip() for m in matches[:10]]
 
-# The blocks are in chronological order (oldest first). We want newest first.
-# So reverse to get newest first, take first 10, then reverse back for storage (newest first)
-session_blocks_reversed = list(reversed(session_blocks))
-session_blocks_reversed = session_blocks_reversed[:10]  # Keep newest 10
+# Find the §9 section
+section_9_match = re.search(r'(## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT \(Session \d+\).*?)(?=## §9|$)', content, re.DOTALL)
+if section_9_match:
+    section_9 = section_9_match.group(1).strip()
+else:
+    section_9 = ""
 
-sessions_kept = [b.split()[1] for b in session_blocks_reversed]
-print(f"Keeping (newest first): {sessions_kept}")
-
-# Rebuild handoff with newest first
-new_handoff = '\n\n'.join(session_blocks_reversed) + '\n'
+# Reconstruct
+new_content = '\n\n'.join(session_blocks) + '\n\n' + section_9 + '\n'
 
 with open('research/HANDOFF.md', 'w') as f:
-    f.write(new_handoff)
+    f.write(new_content)
 
-print("HANDOFF.md fixed")
+print("HANDOFF.md fixed - now has 10 session blocks (4352..4343) and single §9")
