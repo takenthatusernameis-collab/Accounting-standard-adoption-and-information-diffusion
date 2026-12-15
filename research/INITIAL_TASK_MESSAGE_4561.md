@@ -1,0 +1,5 @@
+**Context.** Campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close). No further verification passes are required; maintain the handoff only.
+
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at **69ba29e648219c9c9cf08e0b3ade8c7d8fe358e2** (verified HEAD at the start of Session 4560; reconcile `last_verified_head` to the actual verified HEAD at the start of Session 4561 if it differs). `git status` clean. `research/campaign_state.json`: current_session 4560, next_session 4561, experiments_run 1325, notes_count 10, last_verified_head 69ba29e648219c9c9cf08e0b3ade8c7d8fe358e2, status campaign_closed_parked_inconclusive.
+
+**Your task (Session 4561):** verify committed state; report park honestly; update handoff (rolling-10, exactly one §9); bump campaign_state current 4560->4561, next 4561->4562, last_verified_head 69ba29e648219c9c9cf08e0b3ade8c7d8fe358e2->actual verified HEAD at start of Session 4561 (reconciled), updated_at now; write `research/INITIAL_TASK_MESSAGE_4562.md` for the next agent; commit & push. Do not append E-row. Full details: `research/INITIAL_TASK_MESSAGE_4561.md`.
