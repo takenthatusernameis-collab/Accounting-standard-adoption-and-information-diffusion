@@ -1,0 +1,10 @@
+**Session 4629 task: durable handoff maintenance (campaign CLOSED/PARKED/INCONCLUSIVE).**
+
+Read `research/HANDOFF.md` (§9) and `research/campaign_state.json` (current_session 4628, next_session 4629, experiments_run 1325, last_verified_head c8c07974190f0e62c21effdc0e8e7be5cfd140a0). Then:
+
+1. Verify committed state: `git fetch origin main` should show origin/main == HEAD == local at c8c07974 (full `c8c07974190f0e62c21effdc0e8e7be5cfd140a0`; reconcile `last_verified_head` to the actual verified HEAD at start of Session 4629 if it differs). `git status` clean.
+2. Re-derive panel counts (D-037): `python3 scripts/build_panel.py --out /tmp/panel_rebuild_4629.csv` must write 141 rows, byte-identical to `research/panel_v1.2.csv` (sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`), with 12 distinct non-empty `timing_cohort` values, 39 non-empty `timing_cohort` rows, 0 `in_registered_panel=true`. `research/panel_v1.1.csv`: 431 rows, 8 `in_registered_panel=true`, 8 non-empty `T_A`. Source ledger: 100 data rows, last S-105. Experiment ledger: last sequential row E-1325, pre-existing E-3243 anomaly intact — do NOT change `experiments_run` to 3243.
+3. Report the park honestly: gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE, primary estimand inconclusive_by_construction, PH-1 closed — do not compute outcome-period returns or inspect outcome data.
+4. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks), rewrite §9 with the initial task message for Session 4630 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_4630.md`.
+5. Update `research/campaign_state.json`: `current_session` 4628->4629, `next_session` 4629->4630, `last_verified_head` reconciled to actual verified HEAD, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (`experiments_run` stays 1325).
+6. Commit and push. Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035.
