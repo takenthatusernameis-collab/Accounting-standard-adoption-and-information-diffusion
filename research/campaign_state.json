@@ -1,6 +1,6 @@
 {
   "campaign": "ACCTCLOCK",
-  "current_session": 4632,
+  "current_session": 4633,
   "experiments_run": 1325,
   "gates": {
     "admitted_treatment_firm": {
@@ -19,11 +19,11 @@
       "ref": "D-042/E-047"
     }
   },
-  "last_verified_head": "8575159eb34f1150ed5b7e96eda1f760f8d36258",
-  "next_session": 4633,
+  "last_verified_head": "a697c60d3aad5d4fa09df2acc64110f706c8b350",
+  "next_session": 4634,
   "notes_count": 7,
   "primary_estimand": "inconclusive_by_construction",
   "repo": "takenthatusernameis-collab/Accounting-standard-adoption-and-information-diffusion",
   "status": "campaign_closed_parked_inconclusive",
-  "updated_at": "2026-12-16T20:06:06.009021+00:00"
+  "updated_at": "2026-12-16T20:13:41.322485+00:00"
 }
