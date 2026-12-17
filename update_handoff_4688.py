@@ -1,0 +1,91 @@
+from datetime import datetime, timezone
+
+session = 4688
+next_session = 4689
+new_head = "ccef8aaee37304a46f0d37ae06544629cac54279"
+ts = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+# ---- Read current handoff ----
+with open('research/HANDOFF.md', 'r') as f:
+    handoff = f.read()
+
+sec9_marker = '## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT'
+if sec9_marker in handoff:
+    raise SystemExit('§9 already present in HANDOFF.md')
+
+sec9 = f"""## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session {next_session})
+
+**Context.** This is the initial task message for Session {next_session}, written by Session {session} as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). No further verification passes are required; no action is required beyond maintaining the handoff.
+
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session {session} handoff-update commit (see `git log --oneline -1`; reconcile `last_verified_head` to the actual verified HEAD at the start of Session {next_session}, which should be that commit, if it differs). `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
+- `current_session`: {session}
+- `next_session`: {next_session}
+- `experiments_run`: {1325}
+- `notes_count`: 10
+- `last_verified_head`: `{new_head}` (reconcile to actual verified HEAD at start of Session {next_session} if it differs)
+- `status`: `campaign_closed_parked_inconclusive`
+- `primary_estimand`: `inconclusive_by_construction`
+
+**Re-derive panel counts (D-037).** Parse `research/panel_v1.1.csv` and `research/panel_v1.2.csv` directly with the `csv` module and confirm `panel_v1.2.csv` regenerates from `scripts/build_panel.py`:
+
+```
+python3 scripts/build_panel.py --out /tmp/panel_rebuild_{next_session}.csv
+# wrote 141 rows to /tmp/panel_rebuild_{next_session}.csv
+# candidate jurisdictions: 141; condition-2 verified: 12
+```
+
+Expected: 141 rows, byte-identical (`cmp` clean), sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`.
+
+**Panel_v1.2.csv expected derived counts:**
+- 141 data rows / 21 cols
+- 12 distinct non-empty `timing_cohort` values; 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037)
+- 0 `in_registered_panel=true` (141 `pending`)
+- 12 non-empty `T_A` / 129 empty `T_A`
+- `filing_route` and `price_venue_set` PENDING for all 141 PH-1 rows (values are "PENDING A2 verification..." and "PENDING A1 (price vendors...)" status strings, not empty cells)
+
+**Panel_v1.1.csv expected derived counts:**
+- 431 data rows / 19 cols
+- 8 `in_registered_panel=true` (423 `pending`)
+- 8 non-empty `T_A` / 423 empty `T_A`
+
+**Source ledger:** `research/source_ledger.csv` — 100 data rows (csv.reader / DictReader records), last in file order and numeric max source_id **S-105** (S-01..S-99, S-105; S-100..S-104 absent).
+
+**Experiment ledger:** `research/experiment_ledger.csv` — last sequential row in file order: **E-1325**. 1330 non-header csv rows / 1297 non-blank records via `csv.DictReader` (33 blank rows are skipped by DictReader). Pre-existing out-of-sequence anomaly **E-3243** at DictReader zero-based index **1020** (equivalently csv.reader non-header index 1049; verified by direct re-derivation in Session 4668). Do NOT change `experiments_run` to 3243 and do NOT delete the historical row (append-only ledger). `experiments_run` 1325 == last sequential E-row holds.
+
+**Gates (frozen, no change):**
+- Cohort gate: **MET (12>=12 per D-037)**
+- Admitted treatment-firm count: **still 0 < 200 (FAIL)**
+- Free delisted/terminal-return price coverage: **not established (FAIL, D-042/E-047)**
+- `filing_route` and `price_venue_set`: PENDING for all 141 PH-1 rows
+
+**Campaign status:** **CLOSED/PARKED/INCONCLUSIVE**. Primary estimand **inconclusive by construction**. **PH-1 remains closed**. Do **not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
+
+**Constraints:**
+- Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.
+- FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
+
+**Your task (Session {next_session}):**
+1. Verify committed state as described above (reconcile `last_verified_head` to the actual verified HEAD at the start of Session {next_session} if it differs from `{new_head}`).
+2. Report the park honestly (gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE).
+3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks), rewrite/update §9 with initial task message for Session {next_session + 1} (exactly one §9), write `research/INITIAL_TASK_MESSAGE_{next_session + 1}.md` for the agent after you.
+4. Update `research/campaign_state.json`: `current_session` {session}->{next_session}, `next_session` {next_session - 1}->{next_session}, `last_verified_head` `{new_head}`->actual verified HEAD at start of Session {next_session} (reconciled), `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays {1325}).
+5. Commit and push. Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035.
+"""
+
+new_handoff = handoff.rstrip('\n') + '\n\n' + sec9 + '\n'
+with open('research/HANDOFF.md', 'w') as f:
+    f.write(new_handoff)
+
+# ---- Write initial task message for next session ----
+msg = f"""# Initial Task Message — Session {next_session}
+
+Campaign ACCTCLOCK is CLOSED/PARKED/INCONCLUSIVE (E-1068 formal close). No further verification passes are required; maintain the handoff only.
+
+Committed state to verify: `git fetch origin main` should show origin/main == HEAD == local at {new_head}. `git status` clean. `research/campaign_state.json`: current_session {session}, next_session {next_session}, experiments_run {1325}, notes_count 10, last_verified_head {new_head}, status campaign_closed_parked_inconclusive.
+
+Your task (Session {next_session}): verify committed state; report park honestly; update handoff (rolling-10); bump campaign_state current {session}->{next_session}, next {next_session - 1}->{next_session}, last_verified_head {new_head}, updated_at now; write INITIAL_TASK_MESSAGE_{next_session + 1}.md; commit & push. Do not append E-row.
+"""
+with open(f'research/INITIAL_TASK_MESSAGE_{next_session}.md', 'w') as f:
+    f.write(msg)
+
+print("done; ts =", ts)
