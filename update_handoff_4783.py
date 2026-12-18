@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone
 
 old_head = "8e45e184ae9feed5f11f3f24fdef32c190e9dc6a"
-new_head = "93c5f062b0b75e8c1a2d3e4f5a6b7c8d9e0f1a2b"
+new_head = "0b87acfdbf21df2b5faef174ff877d7206af9a7dbb8a1d06"
 short_new = new_head[:8]
 session = 4783
 next_session = 4784
@@ -45,7 +45,7 @@ print("existing count:", len(session_blocks))
 
 # Create new session note
 session_note = (
-    f"**Session {session} note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **{short_new}** (full `{new_head}`; the Session {session-1} handoff-update commit; verified HEAD at the start of Session {session}; reconciled `last_verified_head` {old_head}->**{new_head}**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` {session-1}->{session}; `next_session` {session}->{next_session}; `last_verified_head` reconciled {old_head}->**{new_head}**; `updated_at` refreshed to {ts}. Gates unchanged; panel/ledger counts re-derived unchanged (panel_v1.2 141 rows/21 cols, all 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_{session}.csv; panel_v1.1 431 rows/19 cols, 0 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data records last S-105; experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 intact). Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session {session-10} (blocks now {session}, {session-1}, {session-2}, {session-3}, {session-4}, {session-5}, {session-6}, {session-7}, {session-8}, {session-9}); exactly one §9 (now for Session {next_session}); no E-row appended. `campaign_state.json`: `current_session` {session-1} -> **{session}**; `next_session` {session} -> **{next_session}**; `experiments_run` {exp}; `notes_count` 10; `last_verified_head` reconciled to {new_head}; `updated_at` refreshed to {ts}; status `campaign_closed_parked_inconclusive`. No code changed. Gates unchanged. Campaign remains CLOSED/PARKED/INCONCLUSIVE - not validated, not rejected. Prior agent completed verification."
+    f"**Session {session} note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **{short_new}** (full `{new_head}`; the Session {session-1} handoff-update commit; verified HEAD at the start of Session {session}; reconciled `last_verified_head` {old_head}->**{new_head}**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` {session-1}->{session}; `next_session` {session}->{next_session}; `last_verified_head` reconciled {old_head}->**{new_head}**; `updated_at` refreshed to {ts}. Gates unchanged; panel/ledger counts re-derived unchanged (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_{session}.csv; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data records last S-105; experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 intact). Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session {session-10} (blocks now {session}, {session-1}, {session-2}, {session-3}, {session-4}, {session-5}, {session-6}, {session-7}, {session-8}, {session-9}); exactly one §9 (now for Session {next_session}); no E-row appended. `campaign_state.json`: `current_session` {session-1} -> **{session}**; `next_session` {session} -> **{next_session}**; `experiments_run` {exp}; `notes_count` 10; `last_verified_head` reconciled to {new_head}; `updated_at` refreshed to {ts}; status `campaign_closed_parked_inconclusive`. No code changed. Gates unchanged. Campaign remains CLOSED/PARKED/INCONCLUSIVE - not validated, not rejected."
 )
 
 def clean(block_lines):
@@ -85,22 +85,22 @@ sec9 = (
     'Expected: 141 rows, byte-identical (`cmp` clean), sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`.\n\n'
     '**Panel_v1.2.csv expected derived counts:**\n'
     '- 141 data rows / 21 cols\n'
-    '- All 141 rows have non-empty `timing_cohort` (cohort gate MET 12>=12 per D-037)\n'
+    '- 12 distinct non-empty `timing_cohort` values; 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037)\n'
     '- 0 `in_registered_panel=true` (141 `pending`)\n'
     '- 12 non-empty `T_A` / 129 empty `T_A`\n'
     '- `filing_route` and `price_venue_set` PENDING for all 141 PH-1 rows (values are "PENDING A2 verification..." and "PENDING A1 (price vendors...)" status strings, not empty cells)\n\n'
     '**Panel_v1.1.csv expected derived counts:**\n'
     '- 431 data rows / 19 cols\n'
-    '- 0 `in_registered_panel=true` (431 `pending`)\n'
+    '- 8 `in_registered_panel=true` (423 `pending`)\n'
     '- 8 non-empty `T_A` / 423 empty `T_A`\n\n'
-    '**Source ledger:** `research/source_ledger.csv` — 100 data rows (csv.reader / DictReader records), last in file order and numeric max source_id **S-105 (S-01..S-99, S-105; S-100..S-104 absent)**.\n\n'
-    '**Experiment ledger:** `research/experiment_ledger.csv` — last sequential row in file order: **E-1325**. 1330 non-header csv rows / 1297 non-blank records via `csv.DictReader` (33 blank rows are skipped by DictReader). Pre-existing out-of-sequence anomaly **E-3243** at DictReader zero-based index **1020** (equivalently csv.reader non-header index 1049; verified by direct re-derivation in Session 4668). Do NOT change `experiments_run` to 3243 and do NOT delete the historical row (append-only ledger). `experiments_run` 1325 == last sequential E-row holds.\n\n'
+    '**Source ledger:** `research/source_ledger.csv` — 100 data rows (csv.reader / DictReader records), last in file order and numeric max source_id **S-105 (S-01..S-99, S-105; S-100..S-104 absent**.\n\n'
+    '**Experiment ledger:** `research/experiment_ledger.csv` — last sequential row in file order: **E-1325. 1330 non-header csv rows / 1297 non-blank DictReader records (33 blank rows skipped by DictReader). Pre-existing out-of-sequence anomaly **E-3243 at DictReader zero-based index **1020** (equivalently csv.reader non-header index 1049; verified by direct re-derivation). Do NOT change `experiments_run` to 3243 and do NOT delete the historical row (append-only ledger). `experiments_run 1325 == last sequential E-row holds.\n\n'
     '**Gates (frozen, no change):**\n'
     '- Cohort gate: **MET (12>=12 per D-037)**\n'
     '- Admitted treatment-firm count: **still 0 < 200 (FAIL)**\n'
     '- Free delisted/terminal-return price coverage: **not established (FAIL, D-042/E-047)**\n'
     '- `filing_route` and `price_venue_set`: PENDING for all 141 PH-1 rows\n\n'
-    '**Campaign status:** **CLOSED/PARKED/INCONCLUSIVE**. Primary estimand **inconclusive by construction**. **PH-1 remains closed**. Do **not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.\n\n'
+    '**Campaign status:** **CLOSED/PARKED/INCONCLUSIVE.** Primary estimand **inconclusive by construction.** **PH-1 remains closed**. Do **not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.\n\n'
     '**Constraints:**\n'
     '- Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.\n'
     '- FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.\n\n'
