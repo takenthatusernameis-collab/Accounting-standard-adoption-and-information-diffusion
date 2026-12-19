@@ -1,0 +1,38 @@
+# INITIAL TASK MESSAGE FOR SESSION 4911
+
+## 1. Verify committed state first
+- `git fetch origin main` and confirm origin/main == HEAD == local at the Session 4910 handoff-update commit (`git log --oneline -1`). Check `git status` is clean.
+- Parse `research/campaign_state.json` with `json.load`. It should show `current_session`: 4910, `next_session`: 4911, `experiments_run`: 1325, `notes_count`: 10, `status`: `campaign_closed_parked_inconclusive`, `primary_estimand`: `inconclusive_by_construction`.
+- `last_verified_head` should equal the actual verified HEAD at start of Session 4911 (reconcile it to the Session 4910 commit hash if it differs; at time of writing that is the commit shown by `git log --oneline -1`).
+
+## 2. Re-derive panel counts (D-037)
+Parse `research/panel_v1.1.csv` and `research/panel_v1.2.csv` directly with the `csv` module and confirm `panel_v1.2.csv` regenerates:
+```
+python3 scripts/build_panel.py --out /tmp/panel_rebuild_4911.csv
+# wrote 141 rows to /tmp/panel_rebuild_4911.csv
+# candidate jurisdictions: 141; condition-2 verified: 12
+```
+Expected: 141 rows, byte-identical (`cmp` clean), sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`.
+- panel_v1.2: 141 data rows / 21 cols; 12 distinct non-empty `timing_cohort` values; 39 of 141 rows non-empty timing_cohort (cohort gate MET 12>=12); 0 `in_registered_panel=true` (141 pending); 12 non-empty `T_A` / 129 empty `T_A`.
+- panel_v1.1: 431 data rows / 19 cols; 8 `in_registered_panel=true`; 8 non-empty `T_A` / 423 empty `T_A`.
+
+## 3. Report the park honestly
+The campaign ACCTCLOCK is CLOSED/PARKED/INCONCLUSIVE (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). Primary estimand: inconclusive by construction. PH-1 remains closed.
+- No further verification passes are required; no action required beyond maintaining the handoff.
+- Do NOT compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
+- Frozen gates: cohort gate MET; admitted treatment-firm count still 0 < 200 (FAIL); free delisted/terminal-return price coverage not established (FAIL, D-042/E-047); `filing_route` and `price_venue_set` PENDING for all 141 PH-1 rows.
+
+## 4. Experiment-ledger anomaly (do not mis-fix)
+`research/experiment_ledger.csv`: last sequential row in file order is E-1325 (DictReader zero-based index 1296). 1330 non-header csv rows / 1297 non-blank DictReader records. Pre-existing out-of-sequence anomaly E-3243 at DictReader zero-based index 1020 and pre-existing duplicate E-1324 rows at indices 1293-1295 are intact (append-only ledger). Do NOT change `experiments_run` to 3243; `experiments_run` 1325 == last sequential E-row holds. Do NOT delete historical rows.
+
+## 5. Only advance gates via free, lawful sources
+Use only free public sources per D-032. Do NOT purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`. If no advancement possible, leave gates unchanged and report park honestly.
+
+## 6. FCA root navigation (D-098) -- closed, do not repeat unless the environment changes
+No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
+
+## 7. Update the durable handoff
+Prepend your session note to top of `research/HANDOFF.md` (keep rolling-10: exactly 10 note blocks; drop Session 4910). Rewrite/update §9 with a clear initial task message for Session 4912 (exactly one §9), and write `research/INITIAL_TASK_MESSAGE_4912.md`. Update `research/campaign_state.json`: `current_session` 4910->4911, `next_session` 4911->4912, `last_verified_head` reconciled to actual verified HEAD, `updated_at` to current ISO timestamp. Campaign is closed -- do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325). Commit and push.
+
+## 8. Two-runner caution
+Before committing, run `git fetch origin main`. If remote moved, resolve rebase conflicts per D-035. Do not let a rebase conflict become a retry loop.
