@@ -1,3 +1,5 @@
+**Session 4904 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **19071a04** (the Session 4903 handoff-update commit; verified HEAD at the start of Session 4904; `last_verified_head` 727216cd reconciled to **19071a04**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4903->4904; `next_session` 4904->4905; `last_verified_head` reconciled 727216cd->**19071a04**; `updated_at` refreshed to 2026-12-19T05:09:19Z. Gates unchanged; panel/ledger counts re-derived and match expected (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py`; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly intact and pre-existing duplicate E-1324 rows intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4894 (blocks now 4904, 4903, 4902, 4901, 4900, 4899, 4898, 4897, 4896, 4895); exactly one §9 (now for Session 4905); no E-row appended (campaign closed).
+
 **Session 4903 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **727216cd** (the Session 4902 handoff-update commit; verified HEAD at the start of Session 4903; `last_verified_head` 07964763 reconciled to **727216cd**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4902->4903; `next_session` 4903->4904; `last_verified_head` reconciled 07964763->**727216cd**; `updated_at` refreshed to 2026-12-19T05:06:53Z. Gates unchanged; panel/ledger counts re-derived and match expected (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py`; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly intact and pre-existing duplicate E-1324 rows intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4893 (blocks now 4903, 4902, 4901, 4900, 4899, 4898, 4897, 4896, 4895, 4894); exactly one §9 (now for Session 4904); no E-row appended (campaign closed).
 
 **Session 4902 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **07964763** (the Session 4901 handoff-update commit; verified HEAD at the start of Session 4902; `last_verified_head` 551fd27c reconciled to **07964763**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4901->4902; `next_session` 4902->4903; `last_verified_head` reconciled 551fd27c->**07964763**; `updated_at` refreshed to 2026-12-19T04:57:48Z. Gates unchanged; panel/ledger counts re-derived and match expected (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py`; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly intact and pre-existing duplicate E-1324 rows intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4892 (blocks now 4902, 4901, 4900, 4899, 4898, 4897, 4896, 4895, 4894, 4893); exactly one §9 (now for Session 4903); no E-row appended (campaign closed).
@@ -18,26 +20,26 @@
 
 **Session 4894 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **70472d3cd4fe82d399cdca19fab2a62f600ffbb4** (full `70472d3cd4fe82d399cdca19fab2a62f600ffbb4`; the Session 4893 handoff-update commit; verified HEAD at the start of Session 4894; `last_verified_head` 31ec844bb039b4d84dab4f1eeefb94116f2b4023 reconciled to **70472d3cd4fe82d399cdca19fab2a62f600ffbb4**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4893->4894; `next_session` 4894->4895; `last_verified_head` reconciled 31ec844bb039b4d84dab4f1eeefb94116f2b4023->**70472d3cd4fe82d399cdca19fab2a62f600ffbb4**; `updated_at` refreshed to 2026-12-19T03:08:00Z. Gates unchanged; panel/ledger counts re-derived and match expected (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_4894.csv; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 (equivalently csv.reader zero-based index 1049 excluding the header / 1050 including it) intact, and pre-existing duplicate E-1324 rows at DictReader indices 1293-1295 (three rows, all run_id E-1324) before E-1325 at index 1296 intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4884 (blocks now 4894, 4893, 4892, 4891, 4890, 4889, 4888, 4887, 4886, 4885); exactly one §9 (now for Session 4895); no E-row appended (campaign closed).
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4904)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4905)
 
-# ACCTCLOCK — Initial Task Message for Session 4904
+# ACCTCLOCK — Initial Task Message for Session 4905
 
-**Context.** This is the initial task message for Session 4904, written by Session 4903 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). Primary estimand: **inconclusive by construction.** PH-1 remains closed.
+**Context.** This is the initial task message for Session 4905, written by Session 4904 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). Primary estimand: **inconclusive by construction.** PH-1 remains closed.
 
 **No further verification passes are required; no action is required beyond maintaining the handoff.** Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
 
-## Committed state to verify (start of Session 4904)
+## Committed state to verify (start of Session 4905)
 
 Run these checks and reconcile `last_verified_head` to the actual verified HEAD if it differs:
 
-1. `git fetch origin main` → origin/main == HEAD == local at the Session 4903 handoff-update commit (`git log --oneline -1`). That commit (created at the end of Session 4903) is the expected HEAD at the start of Session 4904; its hash is the one shown by `git log --oneline -1` and `git log --oneline -- research/HANDOFF.md`.
+1. `git fetch origin main` → origin/main == HEAD == local at the Session 4904 handoff-update commit (`git log --oneline -1`). That commit (created at the end of Session 4904) is the expected HEAD at the start of Session 4905; its hash is the one shown by `git log --oneline -1` and `git log --oneline -- research/HANDOFF.md`.
 2. `git status` → clean.
 3. `python3 -c "import json; json.load(open('research/campaign_state.json'))"` → should show:
-    - `current_session`: 4903
-    - `next_session`: 4904
+    - `current_session`: 4904
+    - `next_session`: 4905
     - `experiments_run`: 1325
     - `notes_count`: 10
-    - `last_verified_head`: <Session 4903 commit hash> (reconcile to actual verified HEAD at start of Session 4904 if it differs)
+    - `last_verified_head`: <Session 4904 commit hash> (reconcile to actual verified HEAD at start of Session 4905 if it differs)
     - `status`: `campaign_closed_parked_inconclusive`
     - `primary_estimand`: `inconclusive_by_construction`
 
@@ -46,8 +48,8 @@ Run these checks and reconcile `last_verified_head` to the actual verified HEAD 
 Parse `research/panel_v1.1.csv` and `research/panel_v1.2.csv` with the `csv` module and confirm `panel_v1.2.csv` regenerates:
 
 ```
-python3 scripts/build_panel.py --out /tmp/panel_rebuild_4904.csv
-# wrote 141 rows to /tmp/panel_rebuild_4904.csv
+python3 scripts/build_panel.py --out /tmp/panel_rebuild_4905.csv
+# wrote 141 rows to /tmp/panel_rebuild_4905.csv
 # candidate jurisdictions: 141; condition-2 verified: 12
 ```
 
@@ -81,10 +83,10 @@ Expected: 141 rows, byte-identical (`cmp` clean), sha256 d075c3a77f7dac79f9aa820
 - Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.
 - FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
 
-## Your task (Session 4904)
+## Your task (Session 4905)
 
-1. Verify committed state as above (reconcile `last_verified_head` to actual verified HEAD at start of Session 4904 if it differs from the Session 4903 handoff-update commit).
+1. Verify committed state as above (reconcile `last_verified_head` to actual verified HEAD at start of Session 4905 if it differs from the Session 4904 handoff-update commit).
 2. Report the park honestly (gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE).
-3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks; drop Session 4894), rewrite/update §9 with initial task message for Session 4905 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_4905.md` for the agent after you.
-4. Update `research/campaign_state.json`: `current_session` 4903->4904, `next_session` 4904->4905, `last_verified_head` <Session 4903 commit>->actual verified HEAD at start of Session 4904 (reconciled), `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
+3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks; drop Session 4895), rewrite/update §9 with initial task message for Session 4906 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_4906.md` for the agent after you.
+4. Update `research/campaign_state.json`: `current_session` 4904->4905, `next_session` 4905->4906, `last_verified_head` <Session 4904 commit>->actual verified HEAD at start of Session 4905 (reconciled), `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
 5. Commit and push. Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035.
