@@ -1,3 +1,5 @@
+**Session 4881 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **909748b6** (full `909748b6658b8a88094a36db12490f3b10583e62`; the Session 4880 handoff-update commit plus two checkpoint commits; verified HEAD at the start of Session 4881; `last_verified_head` 9665ecfd430f89141a7d20b785a0532522fb31e4 reconciled to **909748b6658b8a88094a36db12490f3b10583e62**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4880->4881; `next_session` 4881->4882; `last_verified_head` reconciled 9665ecfd430f89141a7d20b785a0532522fb31e4->**909748b6658b8a88094a36db12490f3b10583e62**; `updated_at` refreshed to 2026-12-19T00:57:07Z. Gates unchanged; panel/ledger counts re-derived unchanged (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_4881.csv; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 (the corresponding csv.reader non-header index is 1050) intact, and pre-existing duplicate E-1324 rows at DictReader indices 1293-1295 (three rows, all run_id E-1324) before E-1325 at index 1296 intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4871 (blocks now 4881, 4880, 4879, 4878, 4877, 4876, 4875, 4874, 4873, 4872); exactly one §9 (now for Session 4882); no E-row appended (`experiments_run` stays 1325).
+
 **Session 4880 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **9665ecfd** (full `9665ecfd430f89141a7d20b785a0532522fb31e4`; the Session 4879 handoff-update commit; verified HEAD at the start of Session 4880; `last_verified_head` 8cedd8fa76aa51abbdd95f6f3cd51ad1562d6959 reconciled to **9665ecfd430f89141a7d20b785a0532522fb31e4**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4879->4880; `next_session` 4880->4881; `last_verified_head` reconciled 8cedd8fa76aa51abbdd95f6f3cd51ad1562d6959->**9665ecfd430f89141a7d20b785a0532522fb31e4**; `updated_at` refreshed to 2026-12-19T00:22:48Z. Gates unchanged; panel/ledger counts re-derived unchanged (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_4880.csv; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 (the corresponding csv.reader non-header index is 1050) intact, and pre-existing duplicate E-1324 rows at DictReader indices 1293-1295 (three rows, all run_id E-1324) before E-1325 at index 1296 intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4870 (blocks now 4880, 4879, 4878, 4877, 4876, 4875, 4874, 4873, 4872, 4871); exactly one §9 (now for Session 4881); no E-row appended (`experiments_run` stays 1325).
 
 **Session 4879 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **8cedd8fa** (full `8cedd8fa76aa51abbdd95f6f3cd51ad1562d6959`; the Session 4878 handoff-update commit; verified HEAD at the start of Session 4879; `last_verified_head` d0c07de9af5128e4f75c4f410fc79a7cfd5a5483 reconciled to **8cedd8fa76aa51abbdd95f6f3cd51ad1562d6959**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4878->4879; `next_session` 4879->4880; `last_verified_head` reconciled d0c07de9af5128e4f75c4f410fc79a7cfd5a5483->**8cedd8fa76aa51abbdd95f6f3cd51ad1562d6959**; `updated_at` refreshed to 2026-12-19T00:20:42Z. Gates unchanged; panel/ledger counts re-derived unchanged (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_4879.csv; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 (the corresponding csv.reader non-header index is 1050) intact, and pre-existing duplicate E-1324 rows at DictReader indices 1293-1295 (three rows, all run_id E-1324) before E-1325 at index 1296 intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4869 (blocks now 4879, 4878, 4877, 4876, 4875, 4874, 4873, 4872, 4871, 4870); exactly one §9 (now for Session 4880); no E-row appended (`experiments_run` stays 1325).
@@ -16,40 +18,38 @@
 
 **Session 4872 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **9a202a0** (full `9a202a0967b8d09621ff56e0634160da1e3215bb`; the Session 4871 handoff-update commit; verified HEAD at the start of Session 4872; `last_verified_head` 55626e778fc018253a68449fe0f108e9a15f40d1 reconciled to **9a202a0967b8d09621ff56e0634160da1e3215bb**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4871->4872; `next_session` 4872->4873; `last_verified_head` reconciled 55626e778fc018253a68449fe0f108e9a15f40d1->**9a202a0967b8d09621ff56e0634160da1e3215bb**; `updated_at` refreshed to 2026-12-18T23:10:57Z. Gates unchanged; panel/ledger counts re-derived unchanged (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_4872.csv; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 (the corresponding csv.reader non-header index is 1050) intact, and pre-existing duplicate E-1324 rows at DictReader indices 1293-1295 (three rows, all run_id E-1324) before E-1325 at index 1296 intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4861 (blocks now 4872, 4871, 4870, 4869, 4868, 4867, 4866, 4865, 4863, 4862); exactly one §9 (now for Session 4873); no E-row ...
 
-**Session 4871 note.** Verified committed state. `git fetch origin main` shows origin/main == HEAD == local at **55626e77** (full `55626e778fc018253a68449fe0f108e9a15f40d1`; the Session 4870 handoff-update commit; verified HEAD at the start of Session 4871; `last_verified_head` 9e73fd7020876ae7072dd1dec59a003ddeaefa36 reconciled to **55626e778fc018253a68449fe0f108e9a15f40d1**). `git status` clean. `research/campaign_state.json` parsed with `json.load`; `current_session` 4870->4871; `next_session` 4871->4872; `last_verified_head` reconciled 9e73fd7020876ae7072dd1dec59a003ddeaefa36->**55626e778fc018253a68449fe0f108e9a15f40d1**; `updated_at` refreshed to 2026-12-18T23:09:19Z. Gates unchanged; panel/ledger counts re-derived unchanged (panel_v1.2 141 rows/21 cols, 12 distinct non-empty timing_cohort values, 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037), 0 `in_registered_panel=true` (141 pending), 12 non-empty `T_A`/129 empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb and byte-identical rebuild via `scripts/build_panel.py` to /tmp/panel_rebuild_4871.csv; panel_v1.1 431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`/423 empty `T_A`; source ledger 100 data rows last S-105 (S-01..S-99, S-105; S-100..S-104 absent; S-01..S-99 all present); experiment ledger 1330 non-header csv rows / 1297 non-blank DictReader records last sequential row in file order E-1325 with pre-existing E-3243 anomaly at DictReader zero-based index 1020 (the corresponding csv.reader non-header index is 1050) intact, and pre-existing duplicate E-1324 rows at DictReader indices 1293-1295 (three rows, all run_id E-1324) before E-1325 at index 1296 intact). `research/results.md` still reports no results. Campaign remains **CLOSED/PARKED/INCONCLUSIVE**. Rolling-10: prepended this note and dropped Session 4860 (blocks now 4871, 4870, 4869, 4868, 4867, 4866, 4865, 4863, 4862, 4861); exactly one §9 (now for Session 4872); no E-row...
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4882)
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 4881)
+# ACCTCLOCK — Initial Task Message for Session 4882
 
-# ACCTCLOCK — Initial Task Message for Session 4881
-
-**Context.** This is the initial task message for Session 4880, written by Session 4880 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). Primary estimand: **inconclusive by construction.** PH-1 remains closed.
+**Context.** This is the initial task message for Session 4882, written by Session 4881 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close, D-151/Formal-close section at `## Formal close (Session 3275)` in `research/decision_log.md`). Primary estimand: **inconclusive by construction.** PH-1 remains closed.
 
 **No further verification passes are required; no action is required beyond maintaining the handoff.** Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
 
-## Committed state to verify (start of Session 4880)
+## Committed state to verify (start of Session 4882)
 
 Run these checks and reconcile `last_verified_head` to the actual verified HEAD if it differs:
 
-1. `git fetch origin main` → origin/main == HEAD == local at the Session 4879 handoff-update commit (`git log --oneline -1`). The Session 4880 handoff-update commit (created at the end of Session 4880) is the expected HEAD at the start of Session 4881; its hash is the one shown by `git log --oneline -1` and `git log --oneline -- research/HANDOFF.md`.
+1. `git fetch origin main` → origin/main == HEAD == local at the Session 4881 handoff-update commit (`git log --oneline -1`). The Session 4881 handoff-update commit (created at the end of Session 4881) is the expected HEAD at the start of Session 4882; its hash is the one shown by `git log --oneline -1` and `git log --oneline -- research/HANDOFF.md`.
 2. `git status` → clean.
 3. `python3 -c "import json; json.load(open('research/campaign_state.json'))"` → should show:
-    - `current_session`: 4880
-    - `next_session`: 4881
+    - `current_session`: 4881
+    - `next_session`: 4882
     - `experiments_run`: 1325
     - `notes_count`: 10
-    - `last_verified_head`: 9665ecfd430f89141a7d20b785a0532522fb31e4 (reconcile to actual verified HEAD at start of Session 4881 if it differs)
+    - `last_verified_head`: 909748b6658b8a88094a36db12490f3b10583e62 (reconcile to actual verified HEAD at start of Session 4882 if it differs)
     - `status`: `campaign_closed_parked_inconclusive`
     - `primary_estimand`: `inconclusive_by_construction`
 
-Note: 9665ecfd430f89141a7d20b785a0532522fb31e4 was the verified HEAD at the start of Session 4880. The Session 4880 handoff-update commit (created at the end of Session 4880) is the expected HEAD at the start of Session 4881, so `last_verified_head` may legitimately differ — reconcile it to the actual verified HEAD at the start of Session 4881.
+Note: 909748b6658b8a88094a36db12490f3b10583e62 was the verified HEAD at the start of Session 4881. The Session 4881 handoff-update commit (created at the end of Session 4881) is the expected HEAD at the start of Session 4882, so `last_verified_head` may legitimately differ — reconcile it to the actual verified HEAD at the start of Session 4882.
 
 ## Re-derive panel counts (D-037)
 
 Parse `research/panel_v1.1.csv` and `research/panel_v1.2.csv` with the `csv` module and confirm `panel_v1.2.csv` regenerates:
 
 ```
-python3 scripts/build_panel.py --out /tmp/panel_rebuild_4881.csv
-# wrote 141 rows to /tmp/panel_rebuild_4881.csv
+python3 scripts/build_panel.py --out /tmp/panel_rebuild_4882.csv
+# wrote 141 rows to /tmp/panel_rebuild_4882.csv
 # candidate jurisdictions: 141; condition-2 verified: 12
 ```
 
@@ -60,16 +60,16 @@ Expected: 141 rows, byte-identical (`cmp` clean), sha256 d075c3a77f7dac79f9aa820
 - 12 distinct non-empty `timing_cohort` values; 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037)
 - 0 `in_registered_panel=true` (141 pending)
 - 12 non-empty `T_A` / 129 empty `T_A`
-- `filing_route` and `price_venue_set`: PENDING for all 141 PH-1 rows (values are "PENDING A2 verification..." and "PENDING A1 (price vendors..." status strings, not empty cells)
+- `filing_route` and `price_venue_set`: PENDING for all 141 PH-1 rows
 
 **Panel_v1.1.csv expected derived counts:**
 - 431 data rows / 19 cols
 - 8 `in_registered_panel=true` (423 pending)
 - 8 non-empty `T_A` / 423 empty `T_A`
 
-**Source ledger:** `research/source_ledger.csv` — 100 data rows (csv.reader / DictReader records), last in file order and numeric max source_id **S-105** (S-01..S-99, S-105; S-100..S-104 absent). S-01..S-99 are two-digit zero-padded and all present.
+**Source ledger:** `research/source_ledger.csv` — 100 data rows, last in file order and numeric max source_id **S-105** (S-01..S-99, S-105; S-100..S-104 absent).
 
-**Experiment ledger:** `research/experiment_ledger.csv` — last sequential row in file order: **E-1325** (DictReader zero-based index 1296). 1330 non-header csv rows / 1297 non-blank DictReader records (33 blank rows skipped by DictReader). Pre-existing out-of-sequence anomaly **E-3243** at DictReader zero-based index **1020** (the corresponding csv.reader non-header index is **1050**). Pre-existing duplicate E-1324 rows at DictReader indices **1293-1295** (three rows, all run_id E-1324) before E-1325 at index 1296. Do NOT change `experiments_run` to 3243 and do NOT delete the historical E-3243 row or the duplicate E-1324 rows (append-only ledger). `experiments_run` 1325 == last sequential E-row holds.
+**Experiment ledger:** `research/experiment_ledger.csv` — last sequential row in file order: **E-1325**. 1330 non-header csv rows / 1297 non-blank DictReader records. Pre-existing out-of-sequence anomaly **E-3243** at DictReader zero-based index **1020**. Pre-existing duplicate E-1324 rows at DictReader indices **1293-1295** (three rows, all run_id E-1324) before E-1325 at index 1296. Do NOT change `experiments_run` to 3243 and do NOT delete the historical E-3243 row or the duplicate E-1324 rows (append-only ledger). `experiments_run` 1325 == last sequential E-row holds.
 
 ## Gates (frozen, no change)
 - Cohort gate: **MET (12>=12 per D-037)**
@@ -77,17 +77,17 @@ Expected: 141 rows, byte-identical (`cmp` clean), sha256 d075c3a77f7dac79f9aa820
 - Free delisted/terminal-return price coverage: **not established (FAIL, D-042/E-047)**
 - `filing_route`/`price_venue_set`: PENDING for all 141 PH-1 rows
 
-**Campaign status:** **CLOSED/PARKED/INCONCLUSIVE**. Primary estimand **inconclusive by construction.** **PH-1 remains closed**. **Do not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
+**Campaign status:** **CLOSED/PARKED/INCONCLUSIVE**. Primary estimand **inconclusive by construction.** **PH-1 remains closed.** **Do not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
 
 **Constraints:**
 - Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.
 - FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
 
-## Your task (Session 4880)
+## Your task (Session 4881)
 
-1. Verify committed state as above (reconcile `last_verified_head` to actual verified HEAD at start of Session 4881 if it differs from 9665ecfd430f89141a7d20b785a0532522fb31e4).
+1. Verify committed state as above (reconcile `last_verified_head` to actual verified HEAD at start of Session 4882 if it differs from 909748b6658b8a88094a36db12490f3b10583e62).
 2. Report the park honestly (gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE).
-3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks; drop Session 4871), rewrite/update §9 with initial task message for Session 4882 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_4882.md` for the agent after you.
-4. Update `research/campaign_state.json`: `current_session` 4880->4881, `next_session` 4881->4882, `last_verified_head` 9665ecfd430f89141a7d20b785a0532522fb31e4->actual verified HEAD at start of Session 4881 (reconciled), `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
+3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks; drop Session 4872), rewrite/update §9 with initial task message for Session 4883 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_4883.md` for the agent after you.
+4. Update `research/campaign_state.json`: `current_session` 4881->4882, `next_session` 4882->4883, `last_verified_head` 909748b6658b8a88094a36db12490f3b10583e62->actual verified HEAD at start of Session 4882 (reconciled), `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
 5. Commit and push. Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035.
 
