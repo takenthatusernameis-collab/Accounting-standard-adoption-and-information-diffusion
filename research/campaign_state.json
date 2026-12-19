@@ -1,29 +1,29 @@
 {
- "campaign": "ACCTCLOCK",
- "current_session": 4924,
+  "campaign": "ACCTCLOCK",
+  "current_session": 4925,
   "experiments_run": 1325,
   "gates": {
-  "admitted_treatment_firm": {
-   "met": false,
-   "threshold": 200,
-   "value": 0
+    "admitted_treatment_firm": {
+      "met": false,
+      "threshold": 200,
+      "value": 0
+    },
+    "cohort": {
+      "met": true,
+      "threshold": 12,
+      "value": 12
+    },
+    "free_delisted_terminal_return_price_coverage": {
+      "established": false,
+      "met": false,
+      "ref": "D-042/E-047"
+    }
   },
-  "cohort": {
-   "met": true,
-   "threshold": 12,
-   "value": 12
-  },
-  "free_delisted_terminal_return_price_coverage": {
-   "established": false,
-   "met": false,
-   "ref": "D-042/E-047"
-  }
- },
-   "last_verified_head": "dc7a95fd3f21b9950bbf64514dfa670a88aebf09",
-   "next_session": 4925,
+  "last_verified_head": "8076bfd9564b94eaf94175a7467a7a75be7f3eda",
+  "next_session": 4926,
   "notes_count": 10,
   "primary_estimand": "inconclusive_by_construction",
   "repo": "takenthatusernameis-collab/Accounting-standard-adoption-and-information-diffusion",
   "status": "campaign_closed_parked_inconclusive",
-   "updated_at": "2026-12-19T08:53:24Z"
+  "updated_at": "2026-12-19T08:59:54Z"
 }
