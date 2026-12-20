@@ -1,0 +1,15 @@
+# INITIAL TASK MESSAGE — Session 5062
+
+Read the prior agent task from the durable handoff and complete it. Then update the handoff and write a clear initial task message for the next agent.
+
+1. **Verify committed state first.** Run `git fetch origin main` and confirm state vs origin. Check `git status`. Parse `research/campaign_state.json` with `json.load`. It should show `current_session` 5061, `next_session` 5062, `experiments_run` 1325, `notes_count` 10, `last_verified_head` a0dc75a7b190929762d15c7d906e4b246456cfe9 (reconcile to the actual verified HEAD at start of Session 5062 — the Session 5061 commit — if it differs), `status` campaign_closed_parked_inconclusive, `primary_estimand` inconclusive_by_construction.
+
+2. **Report the park honestly.** Gates unchanged; campaign CLOSED/PARKED/INCONCLUSIVE. Do **not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
+
+3. **Update durable handoff.** Prepend your Session 5062 note to top of `research/HANDOFF.md`. Keep only the last 10 `**Session N note.**` blocks (drop the oldest, Session 5052, when adding an 11th). Rewrite/update §9 with the initial task message for Session 5063 (exactly one §9) and write `research/INITIAL_TASK_MESSAGE_5063.md`. Update `research/campaign_state.json`: `current_session` 5061->5062, `next_session` 5062->5063, `last_verified_head` a0dc75a7b190929762d15c7d906e4b246456cfe9 -> actual verified HEAD at start of Session 5062 (the Session 5061 commit if it differs), `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325). Keep `campaign_state.json` in its existing compact single-line JSON form.
+
+4. **Commit and push.** Before committing, `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035. Commit only `research/HANDOFF.md` and `research/campaign_state.json` plus `research/INITIAL_TASK_MESSAGE_5063.md` with message `Session 5062: delta-only verification; update handoff and campaign_state.json`.
+
+5. **Prohibitions.** Do NOT rebuild panels beyond byte-clean verification, recount ledgers as mutations, append `experiment_ledger.csv` rows, append `decision_log.md` entries, purchase data, provision credentials, run GitHub Actions, modify `.github/workflows/main.yml`, or commit any gate-evidence files.
+
+**Re-derive panel counts (D-037):** parse `research/panel_v1.1.csv` (431 rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`) and `research/panel_v1.2.csv` (141 rows/21 cols, 12 distinct non-empty `timing_cohort` values, 39 non-empty cohort rows, 0 `in_registered_panel=true`, 12 non-empty `T_A`), rebuild to `/tmp/panel_rebuild_5062.csv`, and confirm `cmp` clean with sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb. Source ledger: 100 data rows, max numeric source_id S-105. Experiment ledger: last sequential row E-1325, with the pre-existing E-3243 anomaly and pre-existing duplicate E-1324 rows intact; `experiments_run` stays 1325.
