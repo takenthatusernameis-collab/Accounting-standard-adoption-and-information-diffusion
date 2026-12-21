@@ -1,1 +1,29 @@
-{"campaign": "ACCTCLOCK","current_session": 5138,"experiments_run": 1325,"gates": {"admitted_treatment_firm": {"met": false,"threshold": 200,"value": 0},"cohort": {"met": true,"threshold": 12,"value": 12},"free_delisted_terminal_return_price_coverage": {"established": false,"met": false,"ref": "D-042/E-047"}},"last_verified_head": "384510eb9be253a9967ab785094453e335481ab6","next_session": 5139,"notes_count": 10,"primary_estimand": "inconclusive_by_construction","repo": "takenthatusernameis-collab/Accounting-standard-adoption-and-information-diffusion","status": "campaign_closed_parked_inconclusive","updated_at": "2026-12-21T00:42:38Z"}
+{
+  "campaign": "ACCTCLOCK",
+  "current_session": 5139,
+  "experiments_run": 1325,
+  "gates": {
+    "admitted_treatment_firm": {
+      "met": false,
+      "threshold": 200,
+      "value": 0
+    },
+    "cohort": {
+      "met": true,
+      "threshold": 12,
+      "value": 12
+    },
+    "free_delisted_terminal_return_price_coverage": {
+      "established": false,
+      "met": false,
+      "ref": "D-042/E-047"
+    }
+  },
+  "last_verified_head": "fcb80c420d81778152db1fb7c68b66a13c004ff6",
+  "next_session": 5140,
+  "notes_count": 10,
+  "primary_estimand": "inconclusive_by_construction",
+  "repo": "takenthatusernameis-collab/Accounting-standard-adoption-and-information-diffusion",
+  "status": "campaign_closed_parked_inconclusive",
+  "updated_at": "2026-12-21T00:47:45Z"
+}
