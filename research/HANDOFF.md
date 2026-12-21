@@ -29,7 +29,7 @@
 
 
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 5191)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 5190)
 
 **Context.** This is the initial task message for Session 5190, written by Session 5189 as part of the durable handoff protocol. No further verification passes are required; no action is required beyond maintaining the handoff. Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results. Campaign is CLOSED/PARKED/INCONCLUSIVE; gates unchanged. The verified HEAD at the start of Session 5189 was **7ab9ce598a0563120dfc75b38f38a31247073056**; reconcile `last_verified_head` to whatever `git fetch origin main` shows at the start of Session 5190 (it will normally be the Session 5189 commit created after this message, unless the remote moved).
 
