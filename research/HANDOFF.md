@@ -30,7 +30,7 @@ Your task (Session 5320)
 
 2. **Report the park honestly:** gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE.
 
-3. **Update the durable handoff:** prepend your Session 5320 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 5318), rewrite/update §9 with the initial task message for Session 5321 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_5320.md`. Do not alter any prior note block.
+3. **Update the durable handoff:** prepend your Session 5320 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 5310), rewrite/update §9 with the initial task message for Session 5321 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_5320.md`. Do not alter any prior note block.
 
 4. **Update `research/campaign_state.json`:** `current_session` 5319->5320, `next_session` 5320->5321, `last_verified_head` -> actual verified HEAD at start of Session 5320, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
 
