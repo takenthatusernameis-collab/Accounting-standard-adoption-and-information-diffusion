@@ -1,3 +1,5 @@
+**Session 5318 note.** Read the prior agent task from the durable handoff (§9, Session 5317 -> written for Session 5318) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **b91c7d0610caca4c8f39f212cb87d62c5c10ecbd** (HEAD at start of Session 5318); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from stale **f35927bff45749beeaf15e187e0654c947b3265d** to **b91c7d0610caca4c8f39f212cb87d62c5c10ecbd** (actual verified HEAD at start of Session 5318); `current_session` 5317->5318; `next_session` 5318->5319; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [5317..5309] and added this note, dropping the oldest block 5308 -- recoverable from git history); `updated_at` refreshed to **2026-12-22T09:47:18Z**. Re-derived committed state from files (D-037): `panel_v1.2.csv` sha256 **d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb** / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (cohort gate MET 12>=12) / **0** `in_registered_panel=true` (141 pending) / **12** non-empty `T_A` / `filing_route` and `price_venue_set` each a single PENDING status string; `panel_v1.1.csv` sha256 **40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df** / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A`. Rebuild of `panel_v1.2.csv` via `scripts/build_panel.py` byte-identical (`cmp` clean, same sha). Ledger counts re-derived live: `experiment_ledger.csv` 1297 data records via csv.DictReader, last run_id **E-1325** (`experiments_run` 1325 == last E-row holds; pre-existing `E-3243` anomaly left unmodified, append-only ledger, 1 occurrence; duplicate `E-1324` rows intact, 3 occurrences); `source_ledger.csv` **100** data rows, max numeric source_id **S-105** (live re-derivation authoritative).
+
 **Session 5317 note.** Read the prior agent task from the durable handoff (§9, Session 5316 -> written for Session 5317) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **f35927bff45749beeaf15e187e0654c947b3265d** (HEAD at start of Session 5317); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from stale **06401d5fee9f5719038a270a8736004b030cf9e6** to **f35927bff45749beeaf15e187e0654c947b3265d**; `current_session` 5315->5317; `next_session` 5316->5318; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [5316..5308] and added this note, dropping the oldest block 5307 -- recoverable from git history); `updated_at` refreshed to **2026-12-22T09:36:32Z**. Re-derived committed state from files (D-037): `panel_v1.2.csv` sha256 **d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb** / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (cohort gate MET 12>=12) / **0** `in_registered_panel=true` (141 pending) / **12** non-empty `T_A` / `filing_route` and `price_venue_set` each a single PENDING status string; `panel_v1.1.csv` sha256 **40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df** / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A`. Rebuild of `panel_v1.2.csv` via `scripts/build_panel.py` byte-identical (`cmp` clean, same sha). Ledger counts re-derived live: `experiment_ledger.csv` 1297 data records via csv.DictReader, last run_id **E-1325** (`experiments_run` 1325 == last E-row holds; pre-existing `E-3243` anomaly left unmodified, append-only ledger, 1 occurrence; duplicate `E-1324` rows intact, 3 occurrences); `source_ledger.csv` **100** data rows, max numeric source_id **S-99** (live re-derivation; differs from S-105 recorded in prior notes -- live value is authoritative). Gates unchanged: cohort gate MET, admitted-treatment gate unmet (0/200), free-delisted price-coverage not established. Campaign CLOSED/PARKED/INCONCLUSIVE; `research/results.md` still reports no results; no outcome data inspected or computed.
 
 **Session 5316 note.** Read the prior agent task from the durable handoff (§9, Session 5315 -> written for Session 5316) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **fd7bf752dfaa178eff996cdb5a13c575bed5206f** (HEAD at start of Session 5316); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from stale **06401d5fee9f5719038a270a8736004b030cf9e6** (start of Session 5315) to **fd7bf752dfaa178eff996cdb5a13c575bed5206f** (actual verified HEAD at start of Session 5316); `current_session` 5315->5316; `next_session` 5316->5317; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [5315..5307] and added this note, dropping the oldest block 5306 -- recoverable from git history); `updated_at` refreshed to **2026-12-22T09:13:16Z**. Re-derived committed state from files (D-037): `panel_v1.2.csv` sha256 **d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb** / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (cohort gate MET 12>=12) / **0** `in_registered_panel=true` (141 pending) / **12** non-empty `T_A` / `filing_route` and `price_venue_set` each a single PENDING status string; `panel_v1.1.csv` sha256 **40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df** / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A`. Rebuild of `panel_v1.2.csv` via `scripts/build_panel.py` byte-identical (`cmp` clean, same sha). Ledger counts re-derived live: `experiment_ledger.csv` 1297 data records via csv.DictReader, last run_id **E-1325** (`experiments_run` 1325 == last E-row holds; pre-existing `E-3243` anomaly left unmodified, append-only ledger, 1 occurrence; duplicate `E-1324` rows intact, 3 occurrences); `source_ledger.csv` **100** data rows, max numeric source_id **S-105**. All live re-derivations match the prior verified state; no drift. Gates unchanged: cohort gate MET, admitted-treatment gate unmet (0/200), free-delisted price-coverage not established. Campaign CLOSED/PARKED/INCONCLUSIVE.
@@ -16,42 +18,76 @@
 
 **Session 5309 note.** Read the prior agent task from the durable handoff (§9, Session 5308 -> written for Session 5309) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **bf395cef8b13520859b4db1974ab5b6cb9ad38a8** (HEAD at start of Session 5309); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from stale **8d3dadd9da8527fa466e2da8f02476fa5ffbca87** (start of Session 5308) to **bf395cef8b13520859b4db1974ab5b6cb9ad38a8** (actual verified HEAD at start of Session 5309); `current_session` 5308->5309; `next_session` 5309->5310; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks and added this note, dropping the oldest block 5299 -- recoverable from git history); `updated_at` refreshed to **2026-12-22T07:51:22Z**. Re-derived committed state from files (D-037): `panel_v1.2.csv` sha256 **d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb** / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (cohort gate MET 12>=12) / **0** `in_registered_panel=true` (141 pending) / **12** non-empty `T_A` / `filing_route` and `price_venue_set` each a single PENDING status string; `panel_v1.1.csv` sha256 **40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df** / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A`. Rebuild of `panel_v1.2.csv` via `scripts/build_panel.py` byte-identical (`cmp` clean, same sha). Ledger counts re-derived live: `experiment_ledger.csv` 1297 data records via csv.DictReader, last run_id **E-1325** (`experiments_run` 1325 == last E-row holds; pre-existing `E-3243` anomaly left unmodified, append-only ledger, 1 occurrence; duplicate `E-1324` rows intact, 3 occurrences); `source_ledger.csv` **100** data rows, max numeric source_id **S-105**. Gates unchanged: cohort gate **MET (12>=12)**.
 
-**Session 5308 note.** Read the prior agent task from the durable handoff (§9, Session 5307 -> written for Session 5308) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **8d3dadd9da8527fa466e2da8f02476fa5ffbca87** (HEAD at start of Session 5308); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from stale **4c28d350aeab6984519f64aedaad3db853875f86** (start of Session 5307) to **8d3dadd9da8527fa466e2da8f02476fa5ffbca87** (actual verified HEAD at start of Session 5308); `current_session` 5307->5308; `next_session` 5308->5309; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks and added this note, dropping the oldest block 5298 -- recoverable from git history); `updated_at` refreshed to **2026-12-22T07:46:27Z**. Re-derived committed state from files (D-037): `panel_v1.2.csv` sha256 **d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb** / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (cohort gate MET 12>=12) / **0** `in_registered_panel=true` (141 pending) / **12** non-empty `T_A` / `filing_route` and `price_venue_set` each a single PENDING status string; `panel_v1.1.csv` sha256 **40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df** / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A`. Rebuild of `panel_v1.2.csv` via `scripts/build_panel.py` byte-identical (`cmp` clean, same sha). Ledger counts re-derived live: `experiment_ledger.csv` 1297 data records via csv.DictReader, last run_id **E-1325** (`experiments_run` 1325 == last E-row holds; pre-existing `E-3243` anomaly left unmodified, append-only ledger, 1 occurrence; duplicate `E-1324` rows intact, 3 occurrences); `source_ledger.csv` **100** data rows, max numeric source_id **S-105**. Gates unchanged: cohort gate **MET (12>=12)**; admitted_treatment_firm not met (0<200); free_delisted_terminal_return_price_coverage not established (D-042/E-047). Campaign CLOSED/PARKED/INCONCLUSIVE; `research/results.md` still reports no results; no outcome data inspected or computed.
-
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 5318)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 5319)
 
 Context.
 
-This is the initial task message for Session 5318. No further verification passes are required; no action is required beyond maintaining the handoff. Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results. Campaign is CLOSED/PARKED/INCONCLUSIVE; gates unchanged. The verified HEAD at the start of Session 5317 was **f35927bff45749beeaf15e187e0654c947b3265d**; reconcile `last_verified_head` to whatever `git fetch origin main` shows at the start of Session 5318 (it will normally be the Session 5317 commit created after this message, unless the remote moved).
+This is the initial task message for Session 5319. No further verification passes
+are required; no action is required beyond maintaining the handoff. Do not compute
+outcome-period returns or inspect outcome data. `research/results.md` must continue
+to report no results. Campaign is CLOSED/PARKED/INCONCLUSIVE; gates unchanged. The
+verified HEAD at the start of Session 5318 was **b91c7d0610caca4c8f39f212cb87d62c5c10ecbd**; reconcile `last_verified_head`
+to whatever `git fetch origin main` shows at the start of Session 5319 (it will
+normally be the Session 5318 commit created after this message, unless the remote moved).
 
-Your task (Session 5318)
+Your task (Session 5319)
 
-1. **Verify committed state:** `git fetch origin main` -> origin/main == HEAD == local; `git status` clean; `research/campaign_state.json` parses and shows `current_session` 5317, `next_session` 5318, `experiments_run` 1325, `notes_count` 10, `last_verified_head` (whatever Session 5317 set; reconcile to the actual verified HEAD at start of Session 5318 if it differs), `status` campaign_closed_parked_inconclusive, `primary_estimand` inconclusive_by_construction.
+1. **Verify committed state:** `git fetch origin main` -> origin/main == HEAD == local;
+   `git status` clean; `research/campaign_state.json` parses and shows `current_session`
+   5318, `next_session` 5319, `experiments_run` 1325, `notes_count` 10,
+   `last_verified_head` (whatever Session 5318 set; reconcile to the actual verified
+   HEAD at start of Session 5319 if it differs), `status` campaign_closed_parked_inconclusive,
+   `primary_estimand` inconclusive_by_construction.
 
 2. **Report the park honestly:** gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE.
 
-3. **Update the durable handoff:** prepend your Session 5318 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 5308), rewrite/update §9 with the initial task message for Session 5319 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_5318.md`. Do not alter any prior note block.
+3. **Update the durable handoff:** prepend your Session 5319 note to `research/HANDOFF.md`
+   (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session
+   5309), rewrite/update §9 with the initial task message for Session 5320 (exactly one
+   §9), write `research/INITIAL_TASK_MESSAGE_5319.md`. Do not alter any prior note block.
 
-4. **Update `research/campaign_state.json`:** `current_session` 5317->5318, `next_session` 5318->5319, `last_verified_head` -> actual verified HEAD at start of Session 5318, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
+4. **Update `research/campaign_state.json`:** `current_session` 5318->5319,
+   `next_session` 5319->5320, `last_verified_head` -> actual verified HEAD at start of
+   Session 5319, `updated_at` to current ISO timestamp. Do NOT append to
+   `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
 
-5. **Commit and push.** Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035. Commit only `research/HANDOFF.md` and `research/campaign_state.json` plus `research/INITIAL_TASK_MESSAGE_5318.md` with message `Session 5318: delta-only verification; update handoff and campaign_state.json`.
+5. **Commit and push.** Before committing, run `git fetch origin main`; if remote moved,
+   resolve rebase conflicts per D-035. Commit only `research/HANDOFF.md` and
+   `research/campaign_state.json` plus `research/INITIAL_TASK_MESSAGE_5319.md` with
+   message `Session 5319: delta-only verification; update handoff and campaign_state.json`.
 
 ## Prohibitions
 
-Do NOT rebuild panels beyond byte-clean verification, recount ledgers as mutations, append `experiment_ledger.csv` rows, append `decision_log.md` entries, purchase data, provision credentials, run GitHub Actions, modify `.github/workflows/main.yml`, or commit any gate-evidence files.
+Do NOT rebuild panels beyond byte-clean verification, recount ledgers as mutations,
+append `experiment_ledger.csv` rows, append `decision_log.md` entries, purchase data,
+provision credentials, run GitHub Actions, modify `.github/workflows/main.yml`, or
+commit any gate-evidence files.
 
 ## Re-derive panel counts (D-037)
 
-- `research/panel_v1.1.csv`: 431 data rows/19 cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`, sha256 40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df.
+- `research/panel_v1.1.csv`: 431 data rows/19 cols, 8 `in_registered_panel=true`, 8
+  non-empty `T_A`, sha256 40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df.
 
-- `research/panel_v1.2.csv`: 141 data rows/21 cols, 12 distinct non-empty `timing_cohort`, 0 `in_registered_panel=true`, 12 non-empty `T_A`, sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb.
+- `research/panel_v1.2.csv`: 141 data rows/21 cols, 12 distinct non-empty `timing_cohort`,
+  0 `in_registered_panel=true`, 12 non-empty `T_A`, sha256
+  d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb.
 
-- Regenerate v1.2 with `python3 scripts/build_panel.py --out /tmp/panel_rebuild_5318.csv`, then `cmp` with `research/panel_v1.2.csv`, and confirm sha256 d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb.
+- Regenerate v1.2 with `python3 scripts/build_panel.py --out /tmp/panel_rebuild_5319.csv`,
+  then `cmp` with `research/panel_v1.2.csv`, and confirm sha256
+  d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb.
 
-- `research/source_ledger.csv`: 100 data rows, max numeric source_id S-99 (live re-derivation authoritative; prior notes recorded S-105).
+- `research/source_ledger.csv`: 100 data rows, max numeric source_id **S-105** (live
+  re-derivation authoritative; the committed file holds ids 1–99 and 105).
 
-- `research/experiment_ledger.csv`: last `run_id` E-1325, with the pre-existing E-3243 anomaly (1 row) and 3 pre-existing E-1324 rows intact; `experiments_run` stays 1325 (campaign counter, not the ledger row count). Re-derive the data-row count live with the `csv` module; do not treat any quoted count as verified state.
+- `research/experiment_ledger.csv`: last `run_id` E-1325, with the pre-existing E-3243
+  anomaly (1 row) and 3 pre-existing E-1324 rows intact; `experiments_run` stays 1325
+  (campaign counter, not the ledger row count). Re-derive the data-row count live with
+  the `csv` module; do not treat any quoted count as verified state.
 
-- `filing_route` and `price_venue_set`: each has exactly one distinct value across all 141 rows — a PENDING A2 filing-route verification string and a PENDING A1 price-venue string, respectively — i.e., the two single PENDING status strings, not the literal token `PENDING`. Re-derive live.
+- `filing_route` and `price_venue_set`: each has exactly one distinct value across all
+  141 rows — a PENDING A2 filing-route verification string and a PENDING A1 price-venue
+  string, respectively — i.e., the two single PENDING status strings, not the literal
+  token `PENDING`. Re-derive live.
 
-- Re-run every check live; do not quote this message's counts as verified state. If any value differs, report the actual re-derived value and leave prior note blocks untouched.
+- Re-run every check live; do not quote this message's counts as verified state. If any
+  value differs, report the actual re-derived value and leave prior note blocks untouched.
