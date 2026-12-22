@@ -1,0 +1,1 @@
+Session 5347 task: delta-only verification cycle. Verify git state, report park, update handoff (rolling-10) and campaign_state.json, commit & push. Campaign CLOSED/PARKED/INCONCLUSIVE. No ledger appends.
