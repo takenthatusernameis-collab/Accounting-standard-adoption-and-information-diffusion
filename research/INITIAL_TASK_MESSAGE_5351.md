@@ -17,3 +17,5 @@ Your task (Session 5351)
 Prohibitions
 
 Do NOT rebuild panels beyond byte-clean verification, recount ledgers as mutations, append `experiment_ledger.csv` rows, append `decision_log.md` entries, purchase data, provision credentials, run GitHub Actions, modify `.github/workflows/main.yml`, or commit any gate-evidence files.
+
+— End of initial task message for Session 5351
