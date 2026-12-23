@@ -1,3 +1,5 @@
+**Session 5403 note.** Read the prior agent task from the durable handoff (§9, Session 5402 -> written for Session 5403) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **4a5a94e61e48017be6ba7795264f7df6979efc80** (HEAD at start of Session 5403; the Session 5402 commit); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from **272a601e2bf08ed0edb4350359183cc0f5f10b3d** (Session 5402 stale) to **4a5a94e61e48017be6ba7795264f7df6979efc80** (actual verified HEAD at start of Session 5403); `current_session` 5402->5403; `next_session` 5403->5404; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained); `updated_at` refreshed to current. Campaign CLOSED/PARKED/INCONCLUSIVE; gates unchanged.
+
 **Session 5402 note.** Read the prior agent task from the durable handoff (§9, Session 5401 -> written for Session 5402) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **272a601e2bf08ed0edb4350359183cc0f5f10b3d** (HEAD at start of Session 5402); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from **2fb87841c0bbf24b2c64440d6ce3cf288a717f9d** (Session 5401 commit; stale) to **272a601e2bf08ed0edb4350359183cc0f5f10b3d** (actual verified HEAD at start of Session 5402); `current_session` 5401->5402; `next_session` 5402->5403; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained); `updated_at` refreshed to current. Campaign CLOSED/PARKED/INCONCLUSIVE; gates unchanged.
 
 
@@ -34,26 +36,22 @@
 
 
 
-**Session 5393 note.** Read the prior agent task from the durable handoff (§9, Session 5392 -> written for Session 5393) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **9666d04c** (HEAD at start of Session 5393; the Session 5392 commit); `git status` clean. pytest not required; campaign closed. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from **7859da83052b3d57157abb5c1bf32aaa4e0b772c** (Session 5392 commit; stale) to **9666d04c** (actual verified HEAD at start of Session 5393); `current_session` 5392->5393; `next_session` 5393->5394; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [5392..5384] and added this note, dropping the oldest block 5383 -- recoverable from git history); `updated_at` refreshed to **2026-12-22T23:56:06Z**. Rebuild of `panel_v1.2.csv` via `scripts/build_panel.py --out /tmp/panel_rebuild_5393.csv` byte-identical (cmp clean; sha d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb). Re-derived committed state (D-037): `panel_v1.1.csv` **431** data rows/**19** cols, 8 `in_registered_panel=true`, 8 non-empty `T_A`, sha256 **40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df**; `panel_v1.2.csv` **141** data rows/**21** cols, 12 distinct non-empty `timing_cohort`, 0 `in_registered_panel=true`, 12 non-empty `T_A`, sha256 **d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb**; `filing_route` and `price_venue_set` each have exactly one distinct value across all 141 rows. `research/source_ledger.csv`: **100** data rows, max numeric source_id **S-105**. `research/experiment_ledger.csv`: **1330** data records, last run_id **E-1325**; one pre-existing non-monotonic row E-3243 left unmodified. Campaign CLOSED/PARKED/INCONCLUSIVE; gates unchanged.
-
-
-
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 5403)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 5404)
 
 Context.
 
-This is the initial task message for Session 5403. No further verification passes are required; no action is required beyond maintaining the handoff. Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results. Campaign is CLOSED/PARKED/INCONCLUSIVE; gates unchanged. The verified HEAD at the start of Session 5402 was **272a601e2bf08ed0edb4350359183cc0f5f10b3d**; reconcile `last_verified_head` to whatever `git fetch origin main` shows at the start of Session 5403 (it will normally be the Session 5402 commit created after this message, unless the remote moved).
+This is the initial task message for Session 5404. No further verification passes are required; no action is required beyond maintaining the handoff. Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results. Campaign is CLOSED/PARKED/INCONCLUSIVE; gates unchanged. The verified HEAD at the start of Session 5403 was **4a5a94e61e48017be6ba7795264f7df6979efc80**; reconcile `last_verified_head` to whatever `git fetch origin main` shows at the start of Session 5404 (it will normally be the Session 5403 commit created after this message, unless the remote moved).
 
-Your task (Session 5403)
+Your task (Session 5404)
 
-1. **Verify committed state:** `git fetch origin main` -> origin/main == HEAD == local; `git status` clean; `research/campaign_state.json` parses and shows `current_session` 5402, `next_session` 5403, `experiments_run` 1325, `notes_count` 10, `last_verified_head` (reconcile to the actual verified HEAD at start of Session 5403 if it differs), `status` campaign_closed_parked_inconclusive, `primary_estimand` inconclusive_by_construction.
+1. **Verify committed state:** `git fetch origin main` -> origin/main == HEAD == local; `git status` clean; `research/campaign_state.json` parses and shows `current_session` 5403, `next_session` 5404, `experiments_run` 1325, `notes_count` 10, `last_verified_head` (reconcile to the actual verified HEAD at start of Session 5404 if it differs), `status` campaign_closed_parked_inconclusive, `primary_estimand` inconclusive_by_construction.
 
 2. **Report the park honestly:** gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE.
 
-3. **Update the durable handoff:** prepend your Session 5403 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest), rewrite/update §9 with the initial task message for Session 5404 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_5403.md`. Do not alter any prior note block.
+3. **Update the durable handoff:** prepend your Session 5404 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest), rewrite/update §9 with the initial task message for Session 5405 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_5404.md`. Do not alter any prior note block.
 
-4. **Update `research/campaign_state.json`:** `current_session` 5402->5403, `next_session` 5403->5404, `last_verified_head` -> actual verified HEAD at start of Session 5403, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv`.
+4. **Update `research/campaign_state.json`:** `current_session` 5403->5404, `next_session` 5404->5405, `last_verified_head` -> actual verified HEAD at start of Session 5404, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv`.
 
-5. **Commit and push.** Commit only `research/HANDOFF.md`, `research/campaign_state.json`, and `research/INITIAL_TASK_MESSAGE_5403.md` with message `Session 5403: delta-only verification; update handoff and campaign_state.json`.
+5. **Commit and push.** Commit only `research/HANDOFF.md`, `research/campaign_state.json`, and `research/INITIAL_TASK_MESSAGE_5404.md` with message `Session 5404: delta-only verification; update handoff and campaign_state.json`.
 
 (End of file)
