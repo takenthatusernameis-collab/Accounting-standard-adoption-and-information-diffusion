@@ -1,0 +1,3 @@
+**Context.** This is the initial task message for Session 5552, written by Session 5551 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close). No further verification passes are required; no action is required beyond maintaining the handoff.
+
+Your task (Session 5552): verify committed state; report park honestly; update handoff (rolling-10); bump campaign_state current 5551->5552, next 5552->5553, last_verified_head 13ee230f11ca332d8a7fdee2534422fe9a652823, updated_at now; write INITIAL_TASK_MESSAGE_5552.md; commit & push. Do not append E-row.
