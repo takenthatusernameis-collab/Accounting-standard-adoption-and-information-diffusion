@@ -26,11 +26,11 @@ This is the initial task message for Session 5762, written by Session 5761 as pa
 
 **Your task (Session 5762)**
 
-1. **Verify committed state:** `git fetch origin main` -> origin/main == HEAD == local; `git status` clean; `research/campaign_state.json` parses and shows `current_session` 5761, `next_session` 5762, `experiments_run` 1325, `notes_count` 10, `last_verified_head` (reconcile to actual verified HEAD at start of Session 5762 if it differs), `status` campaign_closed_parked_inconclusive, `primary_estimand` inconclusive_by_construction.
+1. **Verify committed state:** `git fetch origin main` -> origin/main == HEAD == local; `git status` clean; `research/campaign_state.json` parses and shows `current_session` 5762, `next_session` 5763, `experiments_run` 1325, `notes_count` 10, `last_verified_head` (reconcile to actual verified HEAD at start of Session 5762 if it differs), `status` campaign_closed_parked_inconclusive, `primary_estimand` inconclusive_by_construction.
 2. **Report the park honestly:** gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE.
-3. **Update the durable handoff:** prepend your Session 5762 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 5752), rewrite §9 with the initial task message for Session 5763 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_5761.md`. Do not alter any prior note block.
-4. **Update `research/campaign_state.json`:** `current_session` 5761->5762, `next_session` 5762->5763, `last_verified_head` -> actual verified HEAD at start of Session 5762, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv`.
-5. **Commit and push.** Before committing, run `git fetch origin main`; if the remote moved, resolve rebase conflicts per D-035. Commit only `research/HANDOFF.md`, `research/campaign_state.json`, and `research/INITIAL_TASK_MESSAGE_5761.md` with message `Session 5761: delta-only verification; update handoff and campaign_state.json`
+3. **Update the durable handoff:** prepend your Session 5762 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 5752), rewrite §9 with the initial task message for Session 5763 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_5762.md`. Do not alter any prior note block.
+4. **Update `research/campaign_state.json`:** `current_session` 5762->5763, `next_session` 5763->5764, `last_verified_head` -> actual verified HEAD at start of Session 5762, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv`.
+5. **Commit and push.** Before committing, run `git fetch origin main`; if the remote moved, resolve rebase conflicts per D-035. Commit only `research/HANDOFF.md`, `research/campaign_state.json`, and `research/INITIAL_TASK_MESSAGE_5762.md` with message `Session 5762: delta-only verification; update handoff and campaign_state.json`
 
 **Prohibitions**
 
