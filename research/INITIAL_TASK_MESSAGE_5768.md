@@ -2,7 +2,7 @@
 
 **Context.**
 
-This is the initial task message for Session 5768, written by Session 5767 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close). No further verification passes are required; no action is required beyond maintaining the handoff. Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results. Campaign is CLOSED/PARKED/INCONCLUSIVE; gates unchanged. The verified HEAD at the start of Session 5767 was **c8ba6f8b2bcda7f17e71e2b961fe898287e36261**; reconcile `last_verified_head` to whatever `git fetch origin main` shows at the start of Session 5768.
+This is the initial task message for Session 5768, written by Session 5767 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close). No further verification passes are required; no action is required beyond maintaining the handoff. Do not compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results. Campaign is CLOSED/PARKED/INCONCLUSIVE; gates unchanged. The verified HEAD at the start of Session 5767 was **6b275b6a73e358c179f257013b84639fd807ac1b**; reconcile `last_verified_head` to whatever `git fetch origin main` shows at the start of Session 5768.
 
 **Your task (Session 5768)**
 
