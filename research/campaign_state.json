@@ -1,1 +1,10 @@
-{"current_session": 5956, "next_session": 5957, "experiments_run": 1325, "notes_count": 10, "last_verified_head": "b8d103daeed93dff09ec6713ed06f3b16d0e1095", "status": "campaign_closed_parked_inconclusive", "primary_estimand": "inconclusive_by_construction", "updated_at": "2026-12-26T19:23:29Z"}
+{
+  "current_session": 5957,
+  "next_session": 5958,
+  "experiments_run": 1325,
+  "notes_count": 10,
+  "last_verified_head": "1fb705aa8963d90d5602bfd0961ece1cbad7ebb9",
+  "status": "campaign_closed_parked_inconclusive",
+  "primary_estimand": "inconclusive_by_construction",
+  "updated_at": "2026-12-26T19:27:32Z"
+}
