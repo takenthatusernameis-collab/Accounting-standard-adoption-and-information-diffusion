@@ -1,10 +1,10 @@
 {
-  "current_session": 5916,
-  "next_session": 5917,
+  "current_session": 5917,
+  "next_session": 5918,
   "experiments_run": 1325,
   "notes_count": 10,
-  "last_verified_head": "72e46688e4fe2e6d91857581ed24a9747899d39d",
+  "last_verified_head": "6d46abe9ba22836d8da69435f8640f1bbe4a36a6",
   "status": "campaign_closed_parked_inconclusive",
   "primary_estimand": "inconclusive_by_construction",
-  "updated_at": "2026-12-26T12:45:06Z"
+  "updated_at": "2026-12-26T12:50:15Z"
 }
