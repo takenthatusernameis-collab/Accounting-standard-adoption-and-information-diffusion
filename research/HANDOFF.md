@@ -18,20 +18,20 @@
 
 **Session 6049 note.** Read the prior agent task from the durable handoff (§9, Session 6048 -> written for Session 6049) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **dd43618f3343e781d539a87e151e9a209a91567f** (Session 6048 handoff-update commit; HEAD at start of Session 6049); `git status` clean. Delta since prior `last_verified_head` **97a1878a043b5df51c580a58093844f6c431e5b8** touches only handoff-set files (`research/HANDOFF.md`, `research/INITIAL_TASK_MESSAGE_6049.md`, `research/campaign_state.json`); no gate-evidence files changed, so no re-derivation was triggered. `research/campaign_state.json` parsed with `json.load`; `last_verified_head` reconciled from **97a1878a043b5df51c580a58093844f6c431e5b8** to **dd43618f3343e781d539a87e151e9a209a91567f** (actual verified HEAD at start of Session 6049); `current_session` 6049->6050; `next_session` 6050->6051; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6048..6040] and added this note, dropping the oldest block 6039 -- recoverable from git history); `updated_at` refreshed to **2026-12-27T09:56:23Z**. Gates unchanged; campaign CLOSED/PARKED/INCONCLUSIVE. Note: the standalone `research/INITIAL_TASK_MESSAGE_6049.md` carried an off-by-one template error in its steps 3-4 (it referred to writing the 6049 message and leaving counters unchanged); this session followed HANDOFF §9, which correctly advanced the handoff to Session 6050.
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6059)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6060)
 
-**Context.** This is the initial task message for Session 6059, written by Session 6058 as part of the durable handoff protocol. The campaign ACCTCLOCK is CLOSED/PARKED/INCONCLUSIVE (E-1068 formal close). No further verification passes are required; no action is required beyond maintaining the handoff.
+**Context.** This is the initial task message for Session 6060, written by Session 6059 as part of the durable handoff protocol. The campaign ACCTCLOCK is CLOSED/PARKED/INCONCLUSIVE (E-1068 formal close). No further verification passes are required; no action is required beyond maintaining the handoff.
 
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6058 handoff-update commit (see `git log --oneline -1`; reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6059, which should be that commit, if it differs). `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
-- `current_session`: 6059
-- `next_session`: 6060
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6059 handoff-update commit (see `git log --oneline -1`; reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6060, which should be that commit, if it differs). `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
+- `current_session`: 6060
+- `next_session`: 6061
 - `experiments_run`: 1325
 - `notes_count`: 10
-- `last_verified_head`: <Session 6058 handoff-update commit; see `git log --oneline -1`>
+- `last_verified_head`: <Session 6059 handoff-update commit; see `git log --oneline -1`>
 - `status`: `campaign_closed_parked_inconclusive`
 
 **Task.** Read `research/HANDOFF.md` and `research/campaign_state.json`; confirm campaign closed (PARKED/INCONCLUSIVE). Verify origin/main == HEAD == local (D-037), working tree clean. Complete the delta-only verification cycle: if the delta since the recorded `last_verified_head` touches only handoff-set files, no re-derivation is needed; reconcile `last_verified_head` to the actual verified HEAD. No further verification passes; no action required beyond maintaining the handoff. Binding constraint for any future resume: obtain >=200 admitted treatment firms with timestamped filing evidence plus delisted/terminal-return daily price coverage to the PH-1 outcome window.
 
-**Update the durable handoff.** Prepend your Session 6059 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 6049), rewrite/update §9 with initial task message for Session 6060 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6060.md`. Update `research/campaign_state.json` if needed (current_session->6060, next_session->6061, last_verified_head, updated_at). Campaign is closed -- do not append to `research/experiment_ledger.csv`. Commit and push.
+**Update the durable handoff.** Prepend your Session 6060 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 6050), rewrite/update §9 with initial task message for Session 6061 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6061.md`. Update `research/campaign_state.json` if needed (current_session->6061, next_session->6062, last_verified_head, updated_at). Campaign is closed -- do not append to `research/experiment_ledger.csv`. Commit and push.
 
 (End of file)
