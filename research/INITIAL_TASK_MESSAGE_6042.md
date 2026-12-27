@@ -1,0 +1,5 @@
+# Initial Task Message — Session 6042
+
+Read `research/HANDOFF.md` and `research/campaign_state.json`; confirm campaign closed (PARKED/INCONCLUSIVE). Verify origin/main == HEAD == local (D-037), working tree clean. Complete the delta-only verification cycle: if the delta since the recorded `last_verified_head` touches only handoff-set files, no re-derivation is needed; reconcile `last_verified_head` to the actual verified HEAD. No further verification passes; no action required beyond maintaining the handoff. Binding constraint for any future resume: obtain >=200 admitted treatment firms with timestamped filing evidence plus delisted/terminal-return daily price coverage to the PH-1 outcome window.
+
+Update the durable handoff: prepend session note, rewrite §9 for Session 6043, write INITIAL_TASK_MESSAGE_6043.md, update campaign_state.json (current_session->6043, next_session->6044, last_verified_head, updated_at). Campaign closed — do not append to experiment_ledger.csv. Commit and push.
