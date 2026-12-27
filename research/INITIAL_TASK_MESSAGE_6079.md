@@ -1,0 +1,1 @@
+**Context.** This is the initial task message for Session 6079, written by Session 6078 as part of the durable handoff protocol. The campaign ACCTCLOCK is CLOSED/PARKED/INCONCLUSIVE (E-1068 formal close). No further verification passes are required; no action is required beyond maintaining the handoff.
