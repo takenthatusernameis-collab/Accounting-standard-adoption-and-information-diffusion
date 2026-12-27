@@ -1,9 +1,1 @@
-{
-  "current_session": 6013,
-  "next_session": 6014,
-  "experiments_run": 1325,
-  "notes_count": 10,
-  "last_verified_head": "62858b65",
-  "status": "campaign_closed_parked_inconclusive",
-  "updated_at": "2026-12-27T03:27:37Z"
-}
+{"current_session":6014,"next_session":6015,"experiments_run":1325,"notes_count":10,"last_verified_head":"4fdf0a98","status":"campaign_closed_parked_inconclusive","updated_at":"2026-12-27T03:28:07Z"}
