@@ -34,4 +34,4 @@
 
 **Update the durable handoff.** Prepend your Session 6199 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest), rewrite/update §9 with initial task message for Session 6200 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6200.md`. Update `research/campaign_state.json` if needed (current_session->6199, next_session->6200, last_verified_head, updated_at). Campaign is closed -- do not append to `research/experiment_ledger.csv`. Commit and push.
 
-(End of file - total 35 lines)
+(End of file - total 37 lines)
