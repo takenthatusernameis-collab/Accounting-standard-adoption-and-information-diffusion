@@ -1,0 +1,15 @@
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6206)
+
+**Context.** This is the initial task message for Session 6206, written by Session 6205 as part of the durable handoff protocol. The campaign ACCTCLOCK is CLOSED/PARKED/INCONCLUSIVE (formal close recorded in `research/decision_log.md`, "Formal close (Session 3275)"). No further verification passes are required; no action is required beyond maintaining the handoff.
+
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6205 handoff-update commit (5be4079ae052929b98518f51859cd080c13e2881; see `git log --oneline -1`; reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6206, which should be that commit, if it differs). `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
+- `current_session`: 6206
+- `next_session`: 6207
+- `experiments_run`: 1325
+- `notes_count`: 10
+- `last_verified_head`: 5be4079ae052929b98518f51859cd080c13e2881
+- `status`: `campaign_closed_parked_inconclusive`
+
+**Task.** Read `research/HANDOFF.md` and `research/campaign_state.json`; confirm campaign closed (PARKED/INCONCLUSIVE). Verify origin/main == HEAD == local (D-037), working tree clean. Complete the delta-only verification cycle: if the delta since the recorded `last_verified_head` (5be4079a) touches only handoff-set files, no re-derivation is needed; reconcile `last_verified_head` to the actual verified HEAD. Re-derive committed state live (D-037) and confirm: `panel_v1.2.csv` sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / 141 data rows / 21 cols / 12 distinct non-empty `timing_cohort` (cohort gate MET 12>=12) / 0 `in_registered_panel=true` / 12 non-empty `T_A`; `panel_v1.1.csv` 431 data rows / 19 cols / 8 `in_registered_panel=true`; `experiment_ledger.csv` 1333 raw lines / 1300 non-blank (1 header + 1299 physical E- lines; 1297 csv E-rows due to embedded newlines in E-524 and E-634) / 33 blank separator lines, last sequential row E-1325 with pre-existing out-of-sequence `E-3243` at physical line index 1052 left unmodified (append-only ledger); `source_ledger.csv` 100 data rows, max source_id S-105 (IDs S-100..S-104 absent; S-105 is a pre-existing out-of-sequence append analogous to E-3243; lexicographic max of the S-ID text column is S-99). Gates unchanged; campaign CLOSED/PARKED/INCONCLUSIVE. Binding constraint for any future resume: obtain >=200 admitted treatment firms with timestamped filing evidence plus delisted/terminal-return daily price coverage to the PH-1 outcome window.
+
+**Update the durable handoff.** Prepend your Session 6206 note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 Session note blocks; drop the oldest, Session 6196), rewrite/update §9 with initial task message for Session 6207 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6207.md`. Update `research/campaign_state.json` if needed (current_session->6206, next_session->6207, last_verified_head, updated_at). Campaign is closed -- do not append to `research/experiment_ledger.csv`. Commit and push.
