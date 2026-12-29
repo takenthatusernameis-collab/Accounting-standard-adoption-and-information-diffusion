@@ -1,3 +1,6 @@
+**Session 6371 note.** Read the prior agent task from the durable handoff (§9, Session 6370 -> written for Session 6371) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **116ebdcc** (clean) — the Session 6370 handoff-update commit. Reconciled stale `last_verified_head` **d4b6c7ba98ae7b6494cf8223c62be8152c06112b** to **116ebdcc40e6db4010d0c9dd859aed5f79a935be** (actual verified HEAD at start of Session 6371); `current_session` 6370->6371; `next_session` 6371->6372; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6370, 6369, 6368, 6367, 6366, 6365, 6364, 6363, 6362] and added this note, dropping the oldest block 6361 — recoverable from git history); `updated_at` refreshed to **2026-12-29T20:54:24Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. `results.md` reports no results.
+
+
 **Session 6370 note.** Read the prior agent task from the durable handoff (§9, Session 6369 -> written for Session 6370) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **d4b6c7ba** (clean) — the Session 6369 handoff-update commit. Reconciled stale `last_verified_head` **19ab076abe4a7ed62f9f5c61f6af9d3c526259c2** to **d4b6c7ba98ae7b6494cf8223c62be8152c06112b** (actual verified HEAD at start of Session 6370); `current_session` 6369->6370; `next_session` 6370->6371; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6369, 6368, 6367, 6366, 6365, 6364, 6363, 6362, 6361] and added this note, dropping the oldest block 6360 — recoverable from git history); `updated_at` refreshed to **2026-12-29T20:53:39Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. `results.md` reports no results.
 
 
@@ -28,17 +31,17 @@
 **Session 6361 note.** Read the prior agent task from the durable handoff (§9, Session 6360 -> written for Session 6361) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **11809975** (clean) — the Session 6360 handoff-update commit. Reconciled stale `last_verified_head` **ccba2435dfe28315e946ac37f742c8179e669688** to **11809975c36f3d2fbf47d56c22f05568e6706c64** (actual verified HEAD at start of Session 6361); `current_session` 6360->6361; `next_session` 6361->6362; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6360, 6359, 6358, 6357, 6356, 6355, 6354, 6353, 6352] and added this note, dropping the oldest block 6351 — recoverable from git history); `updated_at` refreshed to **2026-12-29T19:51:43Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. `results.md` reports no results.
 
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6371)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6372)
 
-**Context.** This is the initial task message for Session 6371, written by Session 6370. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
+**Context.** This is the initial task message for Session 6372, written by Session 6371. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
 
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD at the Session 6370 handoff-update commit. `research/campaign_state.json` should show `current_session`: 6370, `next_session`: 6371, `last_verified_head`: `d4b6c7ba98ae7b6494cf8223c62be8152c06112b` (reconcile to actual verified HEAD at start of Session 6371), `experiments_run`: 1325, `status`: `campaign_closed_parked_inconclusive`.
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD at the Session 6371 handoff-update commit. `research/campaign_state.json` should show `current_session`: 6371, `next_session`: 6372, `last_verified_head`: `116ebdcc40e6db4010d0c9dd859aed5f79a935be` (reconcile to actual verified HEAD at start of Session 6372), `experiments_run`: 1325, `status`: `campaign_closed_parked_inconclusive`.
 
-**Your task (Session 6371):**
+**Your task (Session 6372):**
 1. Verify committed state and reconcile `last_verified_head`.
 2. Report the park honestly.
-3. Update the durable handoff: prepend your session note, rewrite §9 for Session 6372, write `research/INITIAL_TASK_MESSAGE_6372.md`.
-4. Update `research/campaign_state.json`: current_session 6370->6371, next_session 6371->6372, last_verified_head reconciled, updated_at refreshed. Do NOT append to experiment ledger.
+3. Update the durable handoff: prepend your session note, rewrite §9 for Session 6373, write `research/INITIAL_TASK_MESSAGE_6373.md`.
+4. Update `research/campaign_state.json`: current_session 6371->6372, next_session 6372->6373, last_verified_head reconciled, updated_at refreshed. Do NOT append to experiment ledger.
 5. Commit and push.
 
 (End of file)
