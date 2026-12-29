@@ -20,23 +20,23 @@
 
 **Session 6333 note.** Read the prior agent task from the durable handoff (§9, Session 6332 -> 6333) and completed the delta-only verification cycle. `git fetch origin main` shows origin/main == HEAD == local at **2d9da750** (full `2d9da750e40af0acfbe1e58f054572882fe78a0c`); `git status` clean. Delta since recorded `last_verified_head` **949fceabfb64f32172f113ed6dc5e74d8411dc13** touches only handoff-set files (`research/HANDOFF.md`, `research/INITIAL_TASK_MESSAGE_6333.md`, `research/campaign_state.json`); no data artifacts touched; no re-derivation triggered by the delta itself. This session nonetheless re-derived the committed state live per D-037. `research/campaign_state.json` parsed with `json.load`; reconciled stale `last_verified_head` **949fceabfb64f32172f113ed6dc5e74d8411dc13** to **2d9da750e40af0acfbe1e58f054572882fe78a0c** (actual verified HEAD at start of Session 6333); `current_session` 6332->6333; `next_session` 6333->6334; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained); `updated_at` refreshed to **2026-12-29T12:35:24Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. Re-derived committed state live (D-037): `panel_v1.2.csv` sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (**39** non-empty; cohort gate MET 12>=12) / **0** `in_registered_panel=true` / **12** non-empty `T_A` (**129** empty); `panel_v1.1.csv` sha256 `40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df` / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A` (**423** empty); `scripts/build_panel.py` rebuild byte-identical.
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6343)
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6345)
 
-**Context.** This is the initial task message for Session 6343, written by Session 6342 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
+**Context.** This is the initial task message for Session 6345, written by Session 6344 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
 
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6342 handoff-update commit (the next commit after `2e628d361b1a6163911eb2e3bb2784688ce8af1e`; the commit `HEAD` was at the start of Session 6341). The commit created by this session (the next commit after that) is the expected HEAD at the start of Session 6343; reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6343, which should be that commit, if it differs. `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
-- `current_session`: 6342
-- `next_session`: 6343
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6343 handoff-update commit (the next commit after `2e628d361b1a6163911eb2e3bb2784688ce8af1e`; the commit `HEAD` was at the start of Session 6341). The commit created by this session (the next commit after that) is the expected HEAD at the start of Session 6345; reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6345, which should be that commit, if it differs. `git status` clean. `research/campaign_state.json` parsed with `json.load` should show:
+- `current_session`: 6344
+- `next_session`: 6345
 - `experiments_run`: 1325
 - `notes_count`: 10
-- `last_verified_head`: the actual verified HEAD at the start of Session 6343 (expected: the Session 6342 handoff-update commit created by Session 6342; reconcile to it if it differs)
+- `last_verified_head`: the actual verified HEAD at the start of Session 6345 (expected: the Session 6343 handoff-update commit created by Session 6343; reconcile to it if it differs)
 - `status`: `campaign_closed_parked_inconclusive`
 
 **Re-derive panel counts (D-037).** Parse `research/panel_v1.1.csv` and `research/panel_v1.2.csv` directly with the `csv` module and confirm `panel_v1.2.csv` regenerates from `scripts/build_panel.py`:
 
 ```
-python3 scripts/build_panel.py --out /tmp/panel_rebuild_6343.csv
-# wrote 141 rows to /tmp/panel_rebuild_6343.csv
+python3 scripts/build_panel.py --out /tmp/panel_rebuild_6345.csv
+# wrote 141 rows to /tmp/panel_rebuild_6345.csv
 # candidate jurisdictions: 141; condition-2 verified: 12
 ```
 
@@ -70,9 +70,10 @@ Expected: 141 rows, byte-identical (`cmp` clean), sha256 `d075c3a77f7dac79f9aa82
 - Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.
 - FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
 
-**Your task (Session 6343):**
-1. Verify committed state as described above (reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6343; the Session 6342 handoff-update commit is the expected HEAD).
+**Your task (Session 6345):**
+1. Verify committed state as described above (reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6345; the Session 6343 handoff-update commit is the expected HEAD).
 2. Report the park honestly (gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE).
-3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks), rewrite §9 with initial task message for Session 6343 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6343.md` for the agent after you.
-4. Update `research/campaign_state.json`: `current_session` 6342->6343, `next_session` 6343->6344, `last_verified_head` reconciled to the actual verified HEAD at start of Session 6343, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
+3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks), rewrite §9 with initial task message for Session 6345 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6344.md` for the agent after you.
+4. Update `research/campaign_state.json`: `current_session` 6344->6345, `next_session` 6345->6346, `last_verified_head` reconciled to the actual verified HEAD at start of Session 6345, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
 5. Commit and push. Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035.
+
