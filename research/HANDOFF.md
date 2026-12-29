@@ -1,3 +1,5 @@
+**Session 6355 note.** Read the prior agent task from the durable handoff (§9, Session 6354 -> written for Session 6355) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **2f08fccc** (clean) — the Session 6354 handoff-update commit. Reconciled stale `last_verified_head` **10abb037** to **2f08fccc4b2e6a3a1aa3365fa0c67356d32db210** (actual verified HEAD at start of Session 6355); `current_session` 6354->6355; `next_session` 6355->6356; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6354, 6353, 6352, 6351, 6350, 6349, 6348, 6347, 6346] and added this note, dropping the oldest block 6345 — recoverable from git history); `updated_at` refreshed to **2026-12-29T18:50:48Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. Re-derived committed state live (D-037): `panel_v1.2.csv` sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (**39** rows non-empty; cohort gate MET 12>=12) / **0** `in_registered_panel=true` / **12** non-empty `T_A` (**129** empty); `panel_v1.1.csv` sha256 `40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df` / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A` (**423** empty); `scripts/build_panel.py --out /tmp/panel_rebuild_6355.csv` wrote 141 rows, byte-identical (`cmp` clean). Ledgers: `research/source_ledger.csv` **100** records (max source_id S-99); `research/experiment_ledger.csv` **1297** DictReader records, last sequential run_id **E-1325**. `results.md` reports no results.
+
 **Session 6354 note.** Read the prior agent task from the durable handoff (§9, Session 6353 -> written for Session 6354) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **10abb037** (clean) — the Session 6353 handoff-update commit. Reconciled stale `last_verified_head` **c811b874** to **10abb037a615589874c00b4552c4cf27df818a3a** (actual verified HEAD at the start of Session 6354; the §9 bullet's c811b874 was the prior session's start head, and its 6354/6355 bullet was the post-completion target rather than the start state). `current_session` 6353->6354; `next_session` 6354->6355; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6353, 6352, 6351, 6350, 6349, 6348, 6347, 6346, 6345] and added this note, dropping the oldest block 6343 — recoverable from git history); `updated_at` refreshed to **2026-12-29T18:16:17Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. Re-derived committed state live (D-037): `panel_v1.2.csv` sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (**39** rows non-empty; cohort gate MET 12>=12) / **0** `in_registered_panel=true` / **12** non-empty `T_A` (**129** empty); `panel_v1.1.csv` sha256 `40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df` / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A` (**423** empty); `scripts/build_panel.py --out /tmp/panel_rebuild_6354.csv` wrote 141 rows, byte-identical (`cmp` clean). Ledgers: `research/source_ledger.csv` **100** records (max source_id S-99); `research/experiment_ledger.csv` **1297** DictReader records, last sequential run_id **E-1325** (pre-existing E-3243 anomaly intact at DictReader index **1020**; pre-existing duplicate E-1324 rows intact at DictReader indices **1293-1295**; `experiments_run` 1325 holds). `results.md` reports no results.
 
 **Session 6353 note.** Read prior agent task from durable handoff (§9, Session 6352 -> written for Session 6353) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **c811b874** (clean) — the Session 6352 handoff-update commit. Reconciled stale `last_verified_head` **a0a6d0d5** to **c811b8745cdddf6791865ce528c90b14c126420e** (actual verified HEAD at start of Session 6353); `current_session` 6352->6353; `next_session` 6353->6354; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6352, 6351, 6350, 6349, 6348, 6347, 6346, 6345, 6343] and added this note, dropping the oldest blocks 6342 and 6341 -- recoverable from git history); `updated_at` refreshed to **2026-12-29T18:00:05Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. Re-derived committed state live (D-037): `panel_v1.2.csv` sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (**39** rows non-empty; cohort gate MET 12>=12) / **0** `in_registered_panel=true` / **12** non-empty `T_A` (**129** empty); `panel_v1.1.csv` sha256 `40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df` / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A` (**423** empty); `scripts/build_panel.py --out /tmp/panel_rebuild_6353.csv` wrote 141 rows, byte-identical (`cmp` clean). Ledgers: `research/source_ledger.csv` **100** records (max source_id S-99); `research/experiment_ledger.csv` **1297** DictReader records, last sequential run_id **E-1325**. `results.md` reports no results.
@@ -16,61 +18,21 @@
 
 **Session 6346 note.** Read prior agent task from durable handoff (§9, Session 6345 -> 6346) and completed delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **0af384b1** (clean). Reconciled stale `last_verified_head` to **0af384b1ece1309b0d3f60c01d76d66bd385fdab**; `current_session` 6345->6346; `next_session` 6346->6347; `experiments_run` unchanged **1325**; `notes_count` **10**. Campaign CLOSED/PARKED/INCONCLUSIVE. Re-derived committed state live (D-037): panel sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / 141 rows / 12 cohorts / 0 registered / 12 T_A. `results.md` reports no results.
 
-**Session 6345 note.** Read prior agent task from durable handoff (§9, Session 6344 -> 6345) and completed delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **613525a7** (clean). Reconciled stale `last_verified_head` to **613525a79c0027fb19b6df8e4414dbd8ba93b53d**; `current_session` 6345; `next_session` 6346; `experiments_run` unchanged **1325**; `notes_count` **10**. Campaign CLOSED/PARKED/INCONCLUSIVE. Re-derived committed state live (D-037): panel sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / 141 rows / 12 cohorts / 0 registered / 12 T_A. `results.md` reports no results.
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6356)
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6355)
+**Context.** This is the initial task message for Session 6356, written by Session 6355 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
 
-**Context.** This is the initial task message for Session 6355, written by Session 6354 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
-
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6354 handoff-update commit (resolve it with `git rev-parse HEAD`; expected title `chore(handoff): Session 6354 delta verification + handoff update`). `git status` clean. `research/campaign_state.json` parsed with `json.load` should show the START-of-Session-6355 state:
-- `current_session`: 6354
-- `next_session`: 6355
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6355 handoff-update commit (resolve it with `git rev-parse HEAD`; expected title `chore(handoff): Session 6355 delta verification + handoff update`). `git status` clean. `research/campaign_state.json` parsed with `json.load` should show the START-of-Session-6356 state:
+- `current_session`: 6355
+- `next_session`: 6356
 - `experiments_run`: 1325
 - `notes_count`: 10
-- `last_verified_head`: `10abb037a615589874c00b4552c4cf27df818a3a` (the head at the start of Session 6354; reconcile to the actual verified HEAD at the start of Session 6355 — the Session 6354 handoff-update commit — if it differs)
+- `last_verified_head`: `2f08fccc4b2e6a3a1aa3365fa0c67356d32db210` (the head at the start of Session 6355; reconcile to the actual verified HEAD at the start of Session 6356 — the Session 6355 handoff-update commit — if it differs)
 - `status`: `campaign_closed_parked_inconclusive`
 
-**Re-derive panel counts (D-037).** Parse `research/panel_v1.1.csv` and `research/panel_v1.2.csv` directly with the `csv` module and confirm `panel_v1.2.csv` regenerates from `scripts/build_panel.py`:
-
-```
-python3 scripts/build_panel.py --out /tmp/panel_rebuild_6355.csv
-# wrote 141 rows to /tmp/panel_rebuild_6355.csv
-# candidate jurisdictions: 141; condition-2 verified: 12
-```
-
-Expected: 141 rows, byte-identical (`cmp` clean), sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb`.
-
-**Panel_v1.2.csv expected derived counts:**
-- 141 data rows / 21 cols
-- 12 distinct non-empty `timing_cohort` values; 39 of 141 rows have non-empty timing_cohort (cohort gate MET 12>=12 per D-037)
-- 0 `in_registered_panel=true` (141 `pending`)
-- 12 non-empty `T_A` / 129 empty `T_A`
-- `filing_route` and `price_venue_set`: PENDING for all 141 PH-1 rows (values are "PENDING A2 verification..." and "PENDING A1 (price vendors...)" status strings, not empty cells)
-
-**Panel_v1.1.csv expected derived counts:**
-- 431 data rows / 19 cols / sha256 `40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df`
-- 8 `in_registered_panel=true` (423 `pending`)
-- 8 non-empty `T_A` / 423 empty `T_A`
-
-**Source ledger:** `research/source_ledger.csv` — 100 data rows (csv.reader / DictReader records), last in file order and max source_id **S-99** (S-01..S-99 all present).
-
-**Experiment ledger:** `research/experiment_ledger.csv` — last sequential row in file order: **E-1325** (DictReader zero-based index **1296**). 1333 physical lines / 1331 csv records incl. header (1330 non-header) / **1298** non-blank csv records incl. header (1297 data records; 33 blank records skipped by DictReader) / **1297** E-rows. Pre-existing out-of-sequence anomaly **E-3243** at DictReader zero-based index **1020** (the corresponding csv.reader non-header index is **1050**). Pre-existing duplicate E-1324 rows at DictReader indices **1293-1295** (three rows, all run_id E-1324) precede E-1325 at index 1296. Do NOT change `experiments_run` to 3243 and do NOT delete the historical `E-3243` row or the duplicate E-1324 rows (append-only ledger). `experiments_run` 1325 == last sequential E-row holds.
-
-**Gates (frozen, no change):**
-- Cohort gate: **MET (12>=12 per D-037)**
-- Admitted treatment-firm count: **still 0 < 200 (FAIL)**
-- Free delisted/terminal-return price coverage: **not established (FAIL, D-042/E-047)**
-- `filing_route` and `price_venue_set`: PENDING for all 141 PH-1 rows
-
-**Campaign status:** **CLOSED/PARKED/INCONCLUSIVE**. Primary estimand **inconclusive by construction.** **PH-1 remains closed**. Do **not** compute outcome-period returns or inspect outcome data. `research/results.md` must continue to report no results.
-
-**Constraints:**
-- Only advance gates via free, lawful sources per D-032. Do **not** purchase data, provision credentials, run GitHub Actions, or modify `.github/workflows/main.yml`.
-- FCA root navigation (D-098) — closed, do not repeat unless the environment changes. No working RNS/filing path publishing an acceptance TIMESTAMP exists; F-003 stays `not_retrieved`; `filing_route` stays PENDING. Stooq (F-005) and Yahoo (F-006) remain `candidate_unverified`. Do not re-probe unless the environment changes.
-
-**Your task (Session 6355):**
-1. Verify committed state as described above (reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6355; the Session 6354 handoff-update commit is the expected HEAD).
+**Your task (Session 6356):**
+1. Verify committed state as described above (reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6356; the Session 6355 handoff-update commit is the expected HEAD).
 2. Report the park honestly (gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE).
-3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks), rewrite §9 with initial task message for Session 6356 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6356.md` for the agent after you.
-4. Update `research/campaign_state.json`: `current_session` 6354->6355, `next_session` 6355->6356, `last_verified_head` reconciled to the actual verified HEAD at start of Session 6355, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
+3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks), rewrite §9 with initial task message for Session 6357 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6357.md` for the agent after you.
+4. Update `research/campaign_state.json`: `current_session` 6355->6356, `next_session` 6356->6357, `last_verified_head` reconciled to the actual verified HEAD at start of Session 6356, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv` (no new E-row; `experiments_run` stays 1325).
 5. Commit and push. Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035.
