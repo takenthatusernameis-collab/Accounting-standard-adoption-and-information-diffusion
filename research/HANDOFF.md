@@ -1,3 +1,5 @@
+**Session 6367 note.** Read the prior agent task from the durable handoff (§9, Session 6366 -> written for Session 6367) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **3715749b** (clean) — the Session 6366 handoff-update commit. Reconciled stale `last_verified_head` **561aa2034b181580508d31b67897c19bf5a734d6** to **3715749b4ee3321843946671043183d3ac77a91b** (actual verified HEAD at start of Session 6367); `current_session` 6366->6367; `next_session` 6367->6368; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained); `updated_at` refreshed to **2026-12-29T20:16:52Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. `results.md` reports no results.
+
 **Session 6366 note.** Read the prior agent task from the durable handoff (§9, Session 6365 -> written for Session 6366) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **561aa203** (clean) — the Session 6365 handoff-update commit. Reconciled stale `last_verified_head` **60e5ce11dd0013477483239933d49a957f125ab9** to **561aa2034b181580508d31b67897c19bf5a734d6** (actual verified HEAD at start of Session 6366); `current_session` 6365->6366; `next_session` 6366->6367; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained: retained the 9 newest existing blocks [6365, 6364, 6363, 6362, 6361, 6360, 6359, 6358, 6357] and added this note, dropping the oldest block 6356 — recoverable from git history); `updated_at` refreshed to **2026-12-29T20:16:20Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. `results.md` reports no results.
 
 
@@ -24,20 +26,17 @@
 
 **Session 6358 note.** Read the prior agent task from the durable handoff (§9, Session 6357 -> written for Session 6358) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **08cffd5a** (clean) — the Session 6357 handoff-update commit. Reconciled stale `last_verified_head` **1725eace5ae3706b70412c1ec7fd3937cb6b80b6** to **08cffd5a0f66bef35e6c8137307f2a293f42bdb5** (actual verified HEAD at start of Session 6358); `current_session` 6357->6358; `next_session` 6358->6359; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained); `updated_at` refreshed to **2026-12-29T18:57:25Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. `results.md` reports no results.
 
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6368)
 
-**Session 6357 note.** Read the prior agent task from the durable handoff (§9, Session 6356 -> written for Session 6357) and completed the delta-only verification cycle. `git fetch origin main`: HEAD == origin/main at **1725eace** (clean) — the Session 6356 handoff-update commit. Reconciled stale `last_verified_head` **6e17c9099b43247f4eaaf0aa8c4f355d6b15a0ab** to **1725eace5ae3706b70412c1ec7fd3937cb6b80b6** (actual verified HEAD at start of Session 6357); `current_session` 6356->6357; `next_session` 6357->6358; `experiments_run` unchanged **1325**; `notes_count` **10** (rolling-10 invariant maintained); `updated_at` refreshed to **2026-12-29T18:54:07Z**. Campaign CLOSED/PARKED/INCONCLUSIVE. Re-derived committed state live (D-037): `panel_v1.2.csv` sha256 `d075c3a77f7dac79f9aa82023d0b5a53252d5095a88a7761abeb471153c700eb` / **141** data rows / **21** cols / **12** distinct non-empty `timing_cohort` (**39** rows non-empty; cohort gate MET 12>=12) / **0** `in_registered_panel=true` / **12** non-empty `T_A` (**129** empty); `panel_v1.1.csv` sha256 `40f3c19f38c70810fe8984e36d18f9ddc4e973e68c537106d2d72b13efa899df` / **431** data rows / **19** cols / **8** `in_registered_panel=true` / **8** non-empty `T_A` (**423** empty). Ledgers: `research/source_ledger.csv` **100** records (max source_id S-99); `research/experiment_ledger.csv` **1297** DictReader records, last sequential run_id **E-1325**. `results.md` reports no results.
+**Context.** This is the initial task message for Session 6368, written by Session 6367. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
 
-## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6367)
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD at the Session 6367 handoff-update commit. `research/campaign_state.json` should show `current_session`: 6367, `next_session`: 6368, `last_verified_head`: `3715749b4ee3321843946671043183d3ac77a91b` (reconcile to actual verified HEAD at start of Session 6368), `experiments_run`: 1325, `status`: `campaign_closed_parked_inconclusive`.
 
-**Context.** This is the initial task message for Session 6367, written by Session 6366. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE**. No further verification passes are required; no action is required beyond maintaining the handoff.
-
-**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD at the Session 6366 handoff-update commit. `research/campaign_state.json` should show `current_session`: 6366, `next_session`: 6367, `last_verified_head`: `561aa2034b181580508d31b67897c19bf5a734d6` (reconcile to actual verified HEAD at start of Session 6367), `experiments_run`: 1325, `status`: `campaign_closed_parked_inconclusive`.
-
-**Your task (Session 6367):**
+**Your task (Session 6368):**
 1. Verify committed state and reconcile `last_verified_head`.
 2. Report the park honestly.
-3. Update the durable handoff: prepend your session note, rewrite §9 for Session 6368, write `research/INITIAL_TASK_MESSAGE_6368.md`.
-4. Update `research/campaign_state.json`: current_session 6366->6367, next_session 6367->6368, last_verified_head reconciled, updated_at refreshed. Do NOT append to experiment ledger.
+3. Update the durable handoff: prepend your session note, rewrite §9 for Session 6369, write `research/INITIAL_TASK_MESSAGE_6369.md`.
+4. Update `research/campaign_state.json`: current_session 6367->6368, next_session 6368->6369, last_verified_head reconciled, updated_at refreshed. Do NOT append to experiment ledger.
 5. Commit and push.
 
 (End of file - total 41 lines)
