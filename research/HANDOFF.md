@@ -29,7 +29,7 @@
 **Your task (Session 6532):**
 1. Verify committed state; reconcile last_verified_head.
 2. Report the park honestly (gates unchanged).
-3. Update durable handoff: prepend session note (rolling-10), rewrite §9 for Session 6533, write INITIAL_TASK_MESSAGE_6533.md.
+3. Update durable handoff: add Session 6532 to the rolling-10 list, dropping the oldest existing Session note (Session 6522) so exactly 10 blocks remain; rewrite §9 for Session 6533, write INITIAL_TASK_MESSAGE_6533.md.
 4. Update campaign_state.json: current_session 6531->6532, next_session 6532->6533, last_verified_head reconciled, updated_at refreshed. Do NOT append to experiment_ledger.csv.
 5. Commit and push.
 
