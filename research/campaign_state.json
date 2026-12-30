@@ -1,12 +1,12 @@
 {
   "campaign_id": "ACCTCLOCK",
   "conflicts": [],
-  "current_session": 6520,
-  "next_session": 6521,
+  "current_session": 6521,
+  "next_session": 6522,
   "experiments_run": 1325,
   "notes_count": 10,
-  "last_verified_head": "350cf47a99a663a7e27069d9711daf48df41419f",
+  "last_verified_head": "fa97261b2785663112de597654fd1c248a3a6abd",
   "status": "campaign_closed_parked_inconclusive",
-  "updated_at": "2026-12-30T21:16:04Z",
+  "updated_at": "2026-12-30T22:03:09Z",
   "notes": []
 }
