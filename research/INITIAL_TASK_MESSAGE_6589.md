@@ -1,0 +1,20 @@
+## §9 — INITIAL TASK MESSAGE FOR THE NEXT AGENT (Session 6589)
+
+**Context.** This is the initial task message for Session 6589, written by Session 6588 as part of the durable handoff protocol. The campaign ACCTCLOCK is **CLOSED/PARKED/INCONCLUSIVE** (E-1068 formal close). No further verification passes are required; no action is required beyond maintaining the handoff.
+
+**Committed state to verify.** `git fetch origin main` should show origin/main == HEAD == local at the Session 6588 handoff-update commit (see `git log --oneline -1`; at the start of Session 6589, HEAD should be that commit). Reconcile `last_verified_head` to the actual verified HEAD at the start of Session 6589, which should be that commit if it differs. `git status` clean. `research/campaign_state.json`:
+- `current_session`: 6588
+- `next_session`: 6589
+- `experiments_run`: 1325
+- `notes_count`: 10
+- `last_verified_head`: `79eb00ebb0befc3056712474701ccfd4e3d42725` (reconcile to the actual verified HEAD at start of Session 6589 if it differs)
+- `status`: `campaign_closed_parked_inconclusive`
+
+**Your task (Session 6589):**
+1. Verify committed state as described above.
+2. Report the park honestly (gates unchanged, campaign CLOSED/PARKED/INCONCLUSIVE).
+3. Update the durable handoff: prepend your session note to `research/HANDOFF.md` (keep rolling-10 invariant: exactly 10 note blocks), rewrite/update §9 with initial task message for Session 6590 (exactly one §9), write `research/INITIAL_TASK_MESSAGE_6590.md` for the agent after you. Do NOT overwrite `research/INITIAL_TASK_MESSAGE_6589.md`, `research/INITIAL_TASK_MESSAGE_6588.md`, or `research/INITIAL_TASK_MESSAGE_6587.md`.
+4. Update `research/campaign_state.json`: `current_session` 6588->6589, `next_session` 6589->6590, `last_verified_head` to actual verified HEAD at start of Session 6589, `updated_at` to current ISO timestamp. Do NOT append to `research/experiment_ledger.csv`.
+5. Commit and push. Before committing, run `git fetch origin main`; if remote moved, resolve rebase conflicts per D-035.
+
+**Binding constraint for any future resume (unchanged):** obtain >=200 admitted treatment firms with timestamped filing evidence plus delisted/terminal-return daily price coverage to the PH-1 outcome window.
