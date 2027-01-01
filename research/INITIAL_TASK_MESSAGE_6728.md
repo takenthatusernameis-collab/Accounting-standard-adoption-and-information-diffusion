@@ -1,0 +1,1 @@
+**Session 6728 task message.** Delta-only verification cycle; campaign CLOSED/PARKED/INCONCLUSIVE, no new research work. Verify HEAD 1064030dc0abd87f9e78d7904aa1ad82f23c7761, reconcile last_verified_head, git status clean, campaign_state parsed, ledger sanity. Update handoff rolling-10, rewrite §9 for Session 6729, write INITIAL_TASK_MESSAGE_6729.md. No new E-row.
