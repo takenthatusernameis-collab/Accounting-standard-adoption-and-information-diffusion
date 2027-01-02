@@ -1,0 +1,5 @@
+Read research/HANDOFF.md and research/campaign_state.json; confirm campaign closed (PARKED/INCONCLUSIVE; E-1068 formal close, D-151/Formal-close section). Verify origin/main == HEAD == local (D-037) and working tree clean. No further verification passes; no action required beyond maintaining the handoff. As session 6825: prepend a "Session 6826 note" block to research/HANDOFF.md (keep the last 10 session blocks total), update research/campaign_state.json (current_session->6826, next_session->6827, last_verified_head->current HEAD, updated_at), and write research/INITIAL_TASK_MESSAGE_6827.md with the same structure. IMPORTANT: name the forward message INITIAL_TASK_MESSAGE_<next_session>.md (e.g. 6827), NOT the current session number. When citing ledger counts/ranges, re-derive them from the files rather than copying prior notes. Do not append an E-row (experiments_run stays 1325).
+
+(End of file)
+" filePath">
+/home/runner/work/Accounting-standard-adoption-and-information-diffusion/Accounting-standard-adoption-and-information-diffusion/research/INITIAL_TASK_MESSAGE_6826.md
